@@ -43,7 +43,7 @@ function TrustAvatarStack() {
           </li>
         ))}
         <li
-          className={`relative flex shrink-0 items-center justify-center rounded-full border-2 border-dashed border-slate-300 bg-white text-[9px] font-extrabold tracking-tight text-slate-600 shadow-sm ring-1 ring-slate-200/80 sm:text-[10px] ${avatarOverlap} ${avatarSize}`}
+          className={`relative flex shrink-0 items-center justify-center rounded-full border-2 border-dashed border-slate-300 bg-white text-[9px] font-extrabold tracking-normal text-slate-600 shadow-sm ring-1 ring-slate-200/80 sm:text-[10px] ${avatarOverlap} ${avatarSize}`}
           style={{ zIndex: 0 }}
           aria-hidden
         >

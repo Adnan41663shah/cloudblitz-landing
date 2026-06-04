@@ -12,6 +12,7 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import type { PlacementPartner } from '../data/placement-partners';
+import PartnerLogo from './PartnerLogo';
 
 export type InsightPlacement = 'top' | 'bottom';
 
@@ -37,7 +38,7 @@ function PartnerInsightCard({
       className="relative w-[11.5rem] rounded-xl border border-slate-200/90 bg-white px-3.5 py-3 text-center shadow-[0_12px_40px_rgba(15,23,42,0.14)] sm:w-[12.5rem]"
       role="tooltip"
     >
-      <p className="text-sm font-extrabold tracking-tight text-text-dark sm:text-base">{displayName}</p>
+      <p className="text-sm font-extrabold tracking-normal text-text-dark sm:text-base">{displayName}</p>
 
       <div className="mt-2 flex items-center justify-center gap-1.5 text-[11px] font-semibold text-text-muted">
         <InsightIcon className="text-blue-500">
@@ -184,7 +185,7 @@ export default function PartnerBrandCard({
   partner: PlacementPartner;
   insightPlacement?: InsightPlacement;
 }) {
-  const { Icon, name, displayName, brandColor, brandBg } = partner;
+  const { name, displayName, brandColor, brandBg } = partner;
   const [active, setActive] = useState(false);
   const rootRef = useRef<HTMLElement>(null);
 
@@ -253,26 +254,19 @@ export default function PartnerBrandCard({
       />
 
       <div className="partner-brand-card-inner flex min-h-[5.5rem] w-[6.75rem] cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-slate-200/90 bg-white px-3 py-3.5 shadow-[0_4px_18px_rgba(15,23,42,0.07)] transition-all duration-300 ease-out group-hover:-translate-y-1 group-hover:border-[var(--partner-color)] group-hover:bg-[var(--partner-bg)] group-hover:shadow-[0_12px_28px_rgba(15,23,42,0.12)] group-focus-visible:ring-2 group-focus-visible:ring-coral/30 sm:min-h-[6rem] sm:w-[7.5rem] sm:gap-2.5 sm:rounded-2xl sm:px-3.5 sm:py-4 md:w-[8.25rem] lg:w-[8.75rem]">
-        <div className="flex h-9 w-full items-center justify-center sm:h-10">
-          {Icon ? (
-            <Icon
-              className="h-7 w-7 sm:h-8 sm:w-8 transition-transform duration-300 group-hover:scale-110"
-              style={{ color: brandColor }}
-              aria-hidden
-            />
-          ) : (
-            <span
-              className="flex h-8 w-8 items-center justify-center rounded-lg text-sm font-black sm:h-9 sm:w-9 sm:text-base"
-              style={{ color: brandColor, backgroundColor: brandBg }}
-              aria-hidden
-            >
-              {displayName.slice(0, 2).toUpperCase()}
-            </span>
-          )}
+        <div className="relative flex h-9 w-full items-center justify-center px-1 sm:h-10">
+          <PartnerLogo
+            logo={partner.logo}
+            logoAlt={partner.logoAlt}
+            displayName={displayName}
+            brandColor={brandColor}
+            brandBg={brandBg}
+            domain={partner.domain}
+          />
         </div>
 
         <p
-          className="line-clamp-2 w-full text-center text-[10px] font-extrabold leading-tight tracking-tight sm:text-[11px] md:text-xs"
+          className="line-clamp-2 w-full text-center text-[10px] font-extrabold leading-tight tracking-normal sm:text-[11px] md:text-xs"
           style={{ color: brandColor }}
         >
           {displayName}

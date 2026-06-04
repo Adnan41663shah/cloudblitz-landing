@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { CourseType, ModalPurpose } from '../types';
 import { useSyllabusDownload } from './SyllabusDownloadToast';
+import CourseSelectField, { getCourseDisplayName } from './CourseSelectField';
 
 interface LeadFormModalProps {
   isOpen: boolean;
@@ -165,7 +166,7 @@ export default function LeadFormModal({ isOpen, onClose, preselectedCourse, purp
   let submitButtonText = "Download Syllabus";
   let successContent = (
     <p className="mt-3 text-sm sm:text-base text-text-muted max-w-md leading-relaxed">
-      Congratulations <strong>{name}</strong>! Your program enrollment inquiry for <strong>{course === 'cdec' ? 'Cloud DevOps (CDEC)' : 'Data Science & AI (X-DSAAI)'}</strong> has been provisioned.
+      Congratulations <strong>{name}</strong>! Your program enrollment inquiry for <strong>{getCourseDisplayName(course, true)}</strong> has been provisioned.
     </p>
   );
 
@@ -202,7 +203,7 @@ export default function LeadFormModal({ isOpen, onClose, preselectedCourse, purp
     submitButtonText = "Avail Promotional Offer Now";
     successContent = (
       <p className="mt-3 text-sm sm:text-base text-text-muted max-w-md leading-relaxed">
-        Congratulations <strong>{name}</strong>! Your exclusive slot is locked in. The active promotional offer has been secured: <strong className="text-coral">{promoText || "May Special Offer"}</strong> for <strong>{course === 'cdec' ? 'Cloud DevOps (CDEC)' : 'Data Science & AI (X-DSAAI)'}</strong>. Our onboarding advisor will contact you shortly!
+        Congratulations <strong>{name}</strong>! Your exclusive slot is locked in. The active promotional offer has been secured: <strong className="text-coral">{promoText || "May Special Offer"}</strong> for <strong>{getCourseDisplayName(course, true)}</strong>. Our onboarding advisor will contact you shortly!
       </p>
     );
   }
@@ -237,7 +238,7 @@ export default function LeadFormModal({ isOpen, onClose, preselectedCourse, purp
                 <span className="flex h-1.5 w-1.5 rounded-full bg-coral animate-pulse" />
                 Special Batch Registration Open
               </span>
-              <h3 className="mt-1 text-lg sm:text-2xl font-black text-text-dark tracking-wider leading-snug">
+              <h3 className="mt-1 text-lg sm:text-2xl font-black text-text-dark tracking-normal leading-snug">
                 {headingText}
               </h3>
               <p className="mt-0.5 text-[11px] sm:text-sm text-text-muted leading-relaxed font-semibold">
@@ -246,10 +247,10 @@ export default function LeadFormModal({ isOpen, onClose, preselectedCourse, purp
               {purpose === 'offer' && (
                 <div className="relative overflow-hidden rounded-xl sm:rounded-2xl bg-gradient-to-r from-coral/10 via-purple/10 to-indigo-900/10 border border-coral/20 p-2.5 sm:p-3.5 mt-2">
                   <div className="absolute inset-0 bg-white/5 bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.15)_50%,transparent_75%)] bg-[length:250px_250px] animate-shimmer pointer-events-none" />
-                  <span className="block text-[8.5px] sm:text-[9px] font-black text-coral uppercase tracking-widest mb-1">
+                  <span className="block text-[8.5px] sm:text-[9px] font-black text-coral uppercase tracking-normal mb-1">
                     Active Promotional Offer
                   </span>
-                  <span className="text-[11px] sm:text-sm font-black text-text-dark tracking-tight leading-snug block">
+                  <span className="text-[11px] sm:text-sm font-black text-text-dark tracking-normal leading-snug block">
                     {promoText || "✨ May Special: Get 27% OFF + Free 1-on-1 Mock Interviews!"}
                   </span>
                 </div>
@@ -259,7 +260,7 @@ export default function LeadFormModal({ isOpen, onClose, preselectedCourse, purp
             {/* Form - condensed space-y on mobile */}
             <form onSubmit={handleSubmit} className="space-y-2.5 sm:space-y-3.5">
               <div>
-                <label className="block text-[10.5px] sm:text-[11.5px] font-bold uppercase tracking-wider text-text-medium mb-0.5 sm:mb-1">
+                <label className="block text-[10.5px] sm:text-[11.5px] font-bold uppercase tracking-normal text-text-medium mb-0.5 sm:mb-1">
                   Full Name <span className="text-coral font-bold">*</span>
                 </label>
                 <input
@@ -273,7 +274,7 @@ export default function LeadFormModal({ isOpen, onClose, preselectedCourse, purp
               </div>
 
               <div>
-                <label className="block text-[10.5px] sm:text-[11.5px] font-bold uppercase tracking-wider text-text-medium mb-0.5 sm:mb-1">
+                <label className="block text-[10.5px] sm:text-[11.5px] font-bold uppercase tracking-normal text-text-medium mb-0.5 sm:mb-1">
                   Email Address <span className="text-text-muted text-[9px] sm:text-[10px] font-normal lowercase">(optional)</span>
                 </label>
                 <input
@@ -287,7 +288,7 @@ export default function LeadFormModal({ isOpen, onClose, preselectedCourse, purp
               </div>
 
               <div>
-                <label className="block text-[10.5px] sm:text-[11.5px] font-bold uppercase tracking-wider text-text-medium mb-0.5 sm:mb-1">
+                <label className="block text-[10.5px] sm:text-[11.5px] font-bold uppercase tracking-normal text-text-medium mb-0.5 sm:mb-1">
                   Phone Number <span className="text-coral font-bold">*</span>
                 </label>
                 <div className="flex gap-1.5 sm:gap-2">
@@ -350,37 +351,21 @@ export default function LeadFormModal({ isOpen, onClose, preselectedCourse, purp
                       if (val.length <= 10) setPhone(val);
                     }}
                     placeholder="10-digit number"
-                    className={`flex-1 min-w-0 rounded-xl sm:rounded-2xl border ${errors.phone ? 'border-red-500 bg-red-500/5' : 'border-border-light bg-slate-50/50'} px-3 sm:px-3.5 py-1.5 sm:py-2 text-xs sm:text-base text-text-dark outline-none focus:border-coral focus:ring-2 focus:ring-coral/20 transition-all tracking-wide`}
+                    className={`flex-1 min-w-0 rounded-xl sm:rounded-2xl border ${errors.phone ? 'border-red-500 bg-red-500/5' : 'border-border-light bg-slate-50/50'} px-3 sm:px-3.5 py-1.5 sm:py-2 text-xs sm:text-base text-text-dark outline-none focus:border-coral focus:ring-2 focus:ring-coral/20 transition-all tracking-normal`}
                   />
                 </div>
                 {errors.phone && <p className="mt-0.5 text-xs font-medium text-red-500">{errors.phone}</p>}
               </div>
 
-              <div>
-                <label className="block text-[10.5px] sm:text-[11.5px] font-bold uppercase tracking-wider text-text-medium mb-0.5 sm:mb-1">
-                  Selected Course (Auto-Extracted)
-                </label>
-                <div className={`flex items-center gap-2 sm:gap-2.5 p-1.5 sm:p-2.5 rounded-xl sm:rounded-2xl border ${course === 'cdec'
-                    ? 'border-coral/20 bg-coral/5 text-coral'
-                    : 'border-purple/20 bg-purple/5 text-purple'
-                  }`}>
-                  <div className={`h-7 w-7 sm:h-8.5 sm:w-8.5 rounded-lg sm:rounded-xl flex items-center justify-center font-bold text-[9px] sm:text-[10.5px] shrink-0 shadow-sm ${course === 'cdec' ? 'bg-gradient-to-br from-coral to-pink-500 text-white' : 'bg-gradient-to-br from-purple to-indigo-600 text-white'
-                    }`}>
-                    {course === 'cdec' ? 'CB' : 'DS'}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <span className="block text-xs sm:text-sm font-bold truncate leading-tight text-text-dark">
-                      {course === 'cdec' ? 'Cloud DevOps Engineering (CDEC)' : 'Expert in Data Science & AI (X-DSAAI)'}
-                    </span>
-                    <span className="block text-[8.5px] sm:text-[9.5px] text-text-muted mt-0.5">
-                      Program track synchronized automatically
-                    </span>
-                  </div>
-                </div>
-              </div>
+              <CourseSelectField
+                value={course}
+                onChange={setCourse}
+                accentCourse={course}
+                size="compact"
+              />
 
               <div>
-                <label className="block text-[10.5px] sm:text-[11.5px] font-bold uppercase tracking-wider text-text-medium mb-0.5 sm:mb-1">
+                <label className="block text-[10.5px] sm:text-[11.5px] font-bold uppercase tracking-normal text-text-medium mb-0.5 sm:mb-1">
                   Current Experience Level
                 </label>
                 <select
@@ -440,7 +425,7 @@ export default function LeadFormModal({ isOpen, onClose, preselectedCourse, purp
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
               </svg>
             </div>
-            <h3 className="text-2xl font-black text-text-dark tracking-tight">Application Received!</h3>
+            <h3 className="text-2xl font-black text-text-dark tracking-normal">Application Received!</h3>
             {successContent}
           </div>
         )}

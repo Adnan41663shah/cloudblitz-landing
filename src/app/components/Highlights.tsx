@@ -93,10 +93,10 @@ export default function Highlights() {
 
             {/* Header Content */}
             <div className="max-w-2xl mb-10 space-y-3.5">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-coral/10 px-3 py-1 text-xs font-bold text-coral uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-coral/10 px-3 py-1 text-xs font-bold text-coral uppercase tracking-normal">
                 Engineered for Excellence
               </span>
-              <h2 className="text-3xl sm:text-4xl font-bold text-text-dark tracking-tight leading-tight">
+              <h2 className="text-3xl sm:text-4xl font-bold text-text-dark tracking-normal leading-tight">
                 Engineered for <span className="text-gradient">Career Transitions</span>
               </h2>
               <p className="text-sm sm:text-base text-text-muted leading-relaxed font-normal">
@@ -116,7 +116,7 @@ export default function Highlights() {
                     <div className={`p-2.5 rounded-xl ${h.iconBg}`}>
                       {h.icon}
                     </div>
-                    <span className="text-[9.5px] font-extrabold tracking-wider uppercase text-text-muted bg-slate-100/80 px-2.5 py-0.5 rounded-full group-hover:bg-coral/10 group-hover:text-coral transition-colors">
+                    <span className="text-[9.5px] font-extrabold tracking-normal uppercase text-text-muted bg-slate-100/80 px-2.5 py-0.5 rounded-full group-hover:bg-coral/10 group-hover:text-coral transition-colors">
                       {h.badge}
                     </span>
                   </div>

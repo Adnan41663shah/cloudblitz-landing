@@ -61,31 +61,37 @@ export default function Hero({
             {/* Content wrapper — scales to fill card height without changing container size */}
             <div className="flex-1 flex flex-col justify-between gap-3 lg:gap-4 min-h-0">
               {/* Headings & description — left-to-right mask reveal */}
-              <div>
+              <div className="hero-heading-wrap min-w-0">
                 {activeCourse === 'cdec' ? (
                   <HeroRevealHeading
                     key="cdec"
                     revealKey="cdec-heading"
-                    className="text-3xl sm:text-4xl lg:text-[40px] xl:text-[44px] font-bold tracking-tight text-text-dark leading-[1.1]"
+                    className="hero-heading-two-line font-bold tracking-normal text-text-dark"
                   >
                     <HeroRevealLine key={`${activeCourse}-h1`} lineKey={`${activeCourse}-h1`} delay={0}>
-                      Become a <span className="text-gradient font-bold">Production-Ready</span>
+                      <span className="inline-block whitespace-nowrap">
+                        Become a{' '}
+                        <span className="text-gradient font-bold whitespace-nowrap">Production&#8209;Ready</span>
+                      </span>
                     </HeroRevealLine>
                     <HeroRevealLine key={`${activeCourse}-h2`} lineKey={`${activeCourse}-h2`} delay={0.12}>
-                      Cloud DevOps Engineer.
+                      <span className="inline-block whitespace-nowrap">Cloud DevOps Engineer.</span>
                     </HeroRevealLine>
                   </HeroRevealHeading>
                 ) : (
                   <HeroRevealHeading
                     key="xdsaai"
                     revealKey="xdsaai-heading"
-                    className="text-3xl sm:text-4xl lg:text-[40px] xl:text-[44px] font-bold text-text-dark leading-[1.1]"
+                    className="hero-heading-two-line hero-heading-two-line--dsa font-bold tracking-normal text-text-dark"
                   >
                     <HeroRevealLine key={`${activeCourse}-h1`} lineKey={`${activeCourse}-h1`} delay={0}>
-                      Become an <span className="text-gradient font-bold">Industry-Ready</span>
+                      <span className="inline-block whitespace-nowrap">
+                        Become an{' '}
+                        <span className="text-gradient font-bold whitespace-nowrap">Industry&#8209;Ready</span>
+                      </span>
                     </HeroRevealLine>
                     <HeroRevealLine key={`${activeCourse}-h2`} lineKey={`${activeCourse}-h2`} delay={0.12}>
-                      Data Scientist &amp; AI Expert.
+                      <span className="inline-block whitespace-nowrap">Data Scientist &amp; AI Expert.</span>
                     </HeroRevealLine>
                   </HeroRevealHeading>
                 )}
@@ -102,12 +108,12 @@ export default function Hero({
                   />
                 </div>
                 <div className="flex flex-col justify-center min-w-0">
-                  <span className={`text-[9px] sm:text-[10px] font-black uppercase tracking-[0.15em] leading-none mb-1.5 ${
+                  <span className={`text-[9px] sm:text-[10px] font-black uppercase tracking-normal leading-none mb-1.5 ${
                     activeCourse === 'cdec' ? 'text-coral font-bold' : 'text-purple font-bold'
                   }`}>
                     Academic Partnership
                   </span>
-                  <span className="text-sm sm:text-base lg:text-[17px] font-black text-text-dark tracking-tight leading-snug">
+                  <span className="text-sm sm:text-base lg:text-[17px] tracking-normal leading-snug">
                     In Collaboration with <span className={activeCourse === 'cdec' ? 'text-gradient-coral font-black' : 'text-gradient-purple font-black'}>IIT (BHU) Varanasi</span>
                   </span>
                 </div>
@@ -167,11 +173,11 @@ export default function Hero({
                   </svg>
                 </div>
                 <div className="min-w-0 flex-1">
-                  <span className={`block text-[9px] font-bold uppercase tracking-widest leading-none mb-1 ${activeCourse === 'cdec' ? 'text-coral' : 'text-purple'
+                  <span className={`block text-[9px] font-bold uppercase tracking-normal leading-none mb-1 ${activeCourse === 'cdec' ? 'text-coral' : 'text-purple'
                     }`}>
                     Live Interactive Cohort Schedule
                   </span>
-                  <span className="block text-xs sm:text-sm font-extrabold text-text-dark tracking-tight leading-tight">
+                  <span className="block text-xs sm:text-sm font-extrabold text-text-dark tracking-normal leading-tight">
                     Next Batch Starts: <span className={activeCourse === 'cdec' ? 'text-gradient-coral font-bold' : 'text-gradient-purple font-bold'}>
                       {activeCourse === 'cdec' ? (cdecBatch || 'May 25, 2026') : (XDSAAIBatch || 'May 26, 2026')}
                     </span>
@@ -180,7 +186,7 @@ export default function Hero({
 
                 {/* Scarcity / Seats Remaining indicator */}
                 <div className="hidden sm:flex flex-col items-end text-right justify-center gap-0.5 pl-4 shrink-0 border-l border-slate-200/80">
-                  <span className="text-[9px] font-extrabold uppercase text-text-muted tracking-wider leading-none">Seats Left</span>
+                  <span className="text-[9px] font-extrabold uppercase text-text-muted tracking-normal leading-none">Seats Left</span>
                   <span className={`text-sm font-bold animate-pulse ${activeCourse === 'cdec' ? 'text-coral' : 'text-purple'
                     }`}>
                     {activeCourse === 'cdec' ? (cdecSeats || '04 / 20') : (XDSAAISeats || '06 / 20')}
@@ -225,7 +231,7 @@ export default function Hero({
 
           {/* RIGHT CARD: Interactive Lead Form */}
           <div className="order-1 lg:order-2 lg:col-span-5 flex flex-col justify-center items-stretch w-full min-h-0">
-            <HeroLeadForm activeCourse={activeCourse} />
+            <HeroLeadForm key={activeCourse} activeCourse={activeCourse} />
           </div>
 
         </div>
@@ -243,7 +249,7 @@ export default function Hero({
               </div>
               <h3 className="text-xl sm:text-2xl font-bold text-white">25 LPA</h3>
             </div>
-            <span className="block text-xs font-bold text-slate-300 uppercase tracking-wider">Highest Placement Package</span>
+            <span className="block text-xs font-bold text-slate-300 uppercase tracking-normal">Highest Placement Package</span>
             <span className="block text-[10.5px] text-slate-400/90 mt-1">Direct corporate references & interviews</span>
           </CardStarsBackground>
 
@@ -257,7 +263,7 @@ export default function Hero({
               </div>
               <h3 className="text-xl sm:text-2xl font-bold text-white">400+</h3>
             </div>
-            <span className="block text-xs font-bold text-slate-300 uppercase tracking-wider">Hiring Partner Companies</span>
+            <span className="block text-xs font-bold text-slate-300 uppercase tracking-normal">Hiring Partner Companies</span>
             <span className="block text-[10.5px] text-slate-400/90 mt-1">Exclusive technical placement pool</span>
           </CardStarsBackground>
 
@@ -271,7 +277,7 @@ export default function Hero({
               </div>
               <h3 className="text-xl sm:text-2xl font-bold text-white">20+</h3>
             </div>
-            <span className="block text-xs font-bold text-slate-300 uppercase tracking-wider">Capstone Architecture Labs</span>
+            <span className="block text-xs font-bold text-slate-300 uppercase tracking-normal">Capstone Architecture Labs</span>
             <span className="block text-[10.5px] text-slate-400/90 mt-1">Build live corporate portfolio sites</span>
           </CardStarsBackground>
 
@@ -285,7 +291,7 @@ export default function Hero({
               </div>
               <h3 className="text-xl sm:text-2xl font-bold text-white">1:1</h3>
             </div>
-            <span className="block text-xs font-bold text-slate-300 uppercase tracking-wider">Expert Mentorship & Mock Grids</span>
+            <span className="block text-xs font-bold text-slate-300 uppercase tracking-normal">Expert Mentorship & Mock Grids</span>
             <span className="block text-[10.5px] text-slate-400/90 mt-1">Clear technical barriers in real-time</span>
           </CardStarsBackground>
 

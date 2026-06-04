@@ -311,11 +311,11 @@ export default function Syllabus({ activeCourse, openModal }: SyllabusProps) {
       {/* Mobile / tablet: section intro above the two-column layout */}
       <header className="space-y-3 sm:space-y-4 mb-6 sm:mb-8 lg:hidden">
         <span
-          className={`inline-flex text-[10px] font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full ${accent.badge}`}
+          className={`inline-flex text-[10px] font-extrabold uppercase tracking-normal px-3.5 py-1.5 rounded-full ${accent.badge}`}
         >
           Full-Scale Curriculums
         </span>
-        <h2 className="text-2xl sm:text-3xl font-bold text-text-dark tracking-tight leading-[1.12]">
+        <h2 className="text-2xl sm:text-3xl font-bold text-text-dark tracking-normal leading-[1.12]">
           Syllabus Engineered for{' '}
           <span className="text-gradient block sm:inline">Production Readiness</span>
         </h2>
@@ -330,11 +330,11 @@ export default function Syllabus({ activeCourse, openModal }: SyllabusProps) {
         <div className="flex flex-col gap-5 sm:gap-6 order-2 lg:order-1 min-h-0 h-full">
           <header className="hidden lg:block space-y-3 sm:space-y-4 shrink-0">
             <span
-              className={`inline-flex text-[10px] font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full ${accent.badge}`}
+              className={`inline-flex text-[10px] font-extrabold uppercase tracking-normal px-3.5 py-1.5 rounded-full ${accent.badge}`}
             >
               Full-Scale Curriculums
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-text-dark tracking-tight leading-[1.12]">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-text-dark tracking-normal leading-[1.12]">
               Syllabus Engineered for{' '}
               <span className="text-gradient block sm:inline">Production Readiness</span>
             </h2>
@@ -431,7 +431,7 @@ export default function Syllabus({ activeCourse, openModal }: SyllabusProps) {
                   aria-expanded={isExpanded}
                 >
                   <div className="min-w-0 space-y-1">
-                    <span className="block text-[11px] sm:text-xs font-semibold text-text-muted uppercase tracking-wide">
+                    <span className="block text-[11px] sm:text-xs font-semibold text-text-muted uppercase tracking-normal">
                       {mod.subtitle}
                     </span>
                     <h3 className="text-sm sm:text-base font-semibold text-text-dark leading-snug pr-2">
@@ -489,7 +489,7 @@ export default function Syllabus({ activeCourse, openModal }: SyllabusProps) {
 
             <div className="relative space-y-2.5 sm:space-y-3 max-w-md">
               <span
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[9px] sm:text-[10px] font-extrabold tracking-wider uppercase ${accent.badge}`}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[9px] sm:text-[10px] font-extrabold tracking-normal uppercase ${accent.badge}`}
               >
                 <span aria-hidden>★</span> Curriculum continues
               </span>

@@ -245,10 +245,10 @@ export default function TechShowcase({ activeCourse, openModal }: ShowcaseProps)
       <div className="absolute bottom-10 left-0 w-72 h-72 bg-purple/5 rounded-full blur-[100px] pointer-events-none" />
 
       <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-        <span className="text-[10px] font-extrabold uppercase text-coral tracking-wider bg-coral/10 px-3.5 py-1.5 rounded-full">
+        <span className="text-[10px] font-extrabold uppercase text-coral tracking-normal bg-coral/10 px-3.5 py-1.5 rounded-full">
           Hands-on Toolkit
         </span>
-        <h2 className="text-3xl sm:text-4xl font-bold text-text-dark tracking-tight">
+        <h2 className="text-3xl sm:text-4xl font-bold text-text-dark tracking-normal">
           Technologies & Tools <span className="text-gradient">You Will Master</span>
         </h2>
       </div>

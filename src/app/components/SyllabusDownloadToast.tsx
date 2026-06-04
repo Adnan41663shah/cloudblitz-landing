@@ -241,7 +241,7 @@ export function SyllabusDownloadProvider({ children }: { children: ReactNode }) 
                         style={{ width: `${progress}%` }}
                       />
                     </div>
-                    <p className="mt-1.5 text-[10px] font-semibold uppercase tracking-wider text-text-muted">
+                    <p className="mt-1.5 text-[10px] font-semibold uppercase tracking-normal text-text-muted">
                       {progress}% complete
                     </p>
                   </div>

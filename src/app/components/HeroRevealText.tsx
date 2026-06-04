@@ -43,7 +43,7 @@ export function HeroRevealLine({ children, delay = 0, className = '', lineKey }:
       {mounted ? (
         <motion.span
           key={lineKey}
-          className="hero-reveal-line__text inline-block"
+          className="hero-reveal-line__text inline-block max-w-none whitespace-nowrap"
           initial={reduceMotion ? revealVisible : revealHidden}
           animate={revealVisible}
           transition={{
@@ -55,7 +55,7 @@ export function HeroRevealLine({ children, delay = 0, className = '', lineKey }:
           {children}
         </motion.span>
       ) : (
-        <span className="hero-reveal-line__text inline-block">
+        <span className="hero-reveal-line__text inline-block max-w-none whitespace-nowrap">
           {children}
         </span>
       )}

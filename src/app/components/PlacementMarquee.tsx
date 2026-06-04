@@ -103,7 +103,7 @@ function MarqueeTrack({
         >
           {partners.map((partner) => (
             <PartnerBrandCard
-              key={`${loop}-${partner.name}`}
+              key={`${loop}-${partner.id}`}
               partner={partner}
               insightPlacement={insightPlacement}
             />
@@ -133,14 +133,14 @@ export default function PlacementMarquee() {
       <div className="section-container">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-center md:gap-5 lg:gap-12">
           <div className="flex flex-col items-start text-left md:col-span-7 lg:col-span-7">
-            <span className="inline-flex items-center gap-2 rounded-full border border-coral/20 bg-gradient-to-r from-coral/10 via-white to-purple/10 px-3 py-1 text-[9px] font-bold uppercase tracking-widest text-coral shadow-sm sm:px-4 sm:py-1.5 sm:text-xs">
+            <span className="inline-flex items-center gap-2 rounded-full border border-coral/20 bg-gradient-to-r from-coral/10 via-white to-purple/10 px-3 py-1 text-[9px] font-bold uppercase tracking-normal text-coral shadow-sm sm:px-4 sm:py-1.5 sm:text-xs">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
               Corporate placement network
             </span>
 
             <h2
               id="placement-partners-heading"
-              className="mt-3 text-2xl font-bold tracking-tight text-text-dark sm:mt-4 sm:text-3xl md:text-[1.65rem] md:leading-snug lg:mt-4 lg:text-[2.125rem] lg:leading-tight"
+              className="mt-3 text-2xl font-bold tracking-normal text-text-dark sm:mt-4 sm:text-3xl md:text-[1.65rem] md:leading-snug lg:mt-4 lg:text-[2.125rem] lg:leading-tight"
             >
               Our graduates work at{' '}
               <span className="text-gradient">high-growth organizations</span> globally
@@ -170,7 +170,7 @@ export default function PlacementMarquee() {
                         {stat.value}
                       </h3>
                     </div>
-                    <span className="block text-[9px] font-bold uppercase tracking-wider text-slate-300 sm:text-[10px]">
+                    <span className="block text-[9px] font-bold uppercase tracking-normal text-slate-300 sm:text-[10px]">
                       {stat.label}
                     </span>
                     

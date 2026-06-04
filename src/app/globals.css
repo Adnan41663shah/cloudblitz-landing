@@ -536,6 +536,42 @@ body {
   gap: 0.02em;
 }
 
+/* Hero h1: always exactly two lines — font scales with column width */
+.hero-heading-wrap {
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+}
+
+.hero-heading-two-line {
+  line-height: 1.12;
+  max-width: 100%;
+  min-width: 0;
+  /* Longest line ~28 chars; scale font to column width */
+  font-size: clamp(1.125rem, calc(100cqi / 16), 2.5rem);
+  hyphens: none;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.hero-heading-two-line--dsa {
+  font-size: clamp(1.125rem, calc(100cqi / 15.25), 2.5rem);
+}
+
+.hero-heading-two-line .hero-reveal-line,
+.hero-heading-two-line .hero-reveal-line__text {
+  white-space: nowrap;
+  hyphens: none;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.hero-heading-two-line .hero-reveal-line__text {
+  display: block;
+  width: max-content;
+  max-width: none;
+}
+
 .hero-reveal-line {
   padding-bottom: 0.04em;
 }

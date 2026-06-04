@@ -39,3 +39,23 @@ export function toYouTubeWatchUrl(url: string): string {
   const videoId = getYouTubeVideoId(url);
   return videoId ? `https://www.youtube.com/watch?v=${videoId}` : url;
 }
+
+export function isYouTubeShortsUrl(url: string): boolean {
+  return /youtube\.com\/shorts\//i.test(url);
+}
+
+/** Embed URL for iframe player (autoplay when opened in modal). */
+export function toYouTubeEmbedUrl(url: string, autoplay = true): string | null {
+  const videoId = getYouTubeVideoId(url);
+  if (!videoId) return null;
+
+  const params = new URLSearchParams({
+    autoplay: autoplay ? '1' : '0',
+    rel: '0',
+    modestbranding: '1',
+    playsinline: '1',
+    enablejsapi: '1',
+  });
+
+  return `https://www.youtube.com/embed/${videoId}?${params.toString()}`;
+}

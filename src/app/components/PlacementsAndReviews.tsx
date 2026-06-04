@@ -1,9 +1,9 @@
 'use client';
 
-import React from 'react';
+import React, { useCallback, useState } from 'react';
 import Image, { type StaticImageData } from 'next/image';
 import VideoTestimonialThumbnail from './VideoTestimonialThumbnail';
-import { toYouTubeWatchUrl } from '@/lib/youtube';
+import YouTubeVideoModal from './YouTubeVideoModal';
 import aniruddhaAvatar from '../assets/reviews/Aniruddha-Tiwari-GlobalLogic.webp';
 import atharvaReviewAvatar from '../assets/reviews/Atharva-Keskar-Accenture.webp';
 import ejazAvatar from '../assets/reviews/Ejaz-Sheikh-Capgemini.webp';
@@ -249,10 +249,10 @@ function WrittenReviewsRow() {
     <div className="mt-14 sm:mt-16">
       <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <span className="text-[10px] font-extrabold uppercase tracking-wider text-purple">
+          <span className="text-[10px] font-extrabold uppercase tracking-normal text-purple">
             Written Reviews
           </span>
-          <h3 className="mt-1.5 text-xl font-bold tracking-tight text-text-dark sm:text-2xl">
+          <h3 className="mt-1.5 text-xl font-bold tracking-normal text-text-dark sm:text-2xl">
             What our alumni say about <span className="text-gradient">CloudBlitz</span>
           </h3>
         </div>
@@ -270,14 +270,19 @@ function WrittenReviewsRow() {
   );
 }
 
-function VideoTestimonialCard({ video }: { video: VideoTestimonial }) {
+function VideoTestimonialCard({
+  video,
+  onPlay,
+}: {
+  video: VideoTestimonial;
+  onPlay: (video: VideoTestimonial) => void;
+}) {
   return (
-    <a
-      href={toYouTubeWatchUrl(video.youtubeUrl)}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="video-testimonial-card group/card shrink-0 rounded-2xl border border-border-light bg-white shadow-md transition-all duration-300 pointer-fine:hover:-translate-y-1 pointer-fine:hover:border-coral/30 pointer-fine:hover:shadow-xl sm:rounded-3xl touch-manipulation"
-      aria-label={`Watch ${video.name}'s success story on YouTube`}
+    <button
+      type="button"
+      onClick={() => onPlay(video)}
+      className="video-testimonial-card group/card shrink-0 rounded-2xl border border-border-light bg-white text-left shadow-md transition-all duration-300 pointer-fine:hover:-translate-y-1 pointer-fine:hover:border-coral/30 pointer-fine:hover:shadow-xl sm:rounded-3xl touch-manipulation cursor-pointer"
+      aria-label={`Play ${video.name}'s success story`}
     >
       <div className="relative aspect-[9/16] overflow-hidden rounded-[inherit] bg-slate-200 sm:aspect-[3/4]">
         <VideoTestimonialThumbnail
@@ -295,7 +300,7 @@ function VideoTestimonialCard({ video }: { video: VideoTestimonial }) {
           </span>
         </div>
 
-        <span className="absolute right-2.5 top-2.5 rounded-lg bg-black/55 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-white backdrop-blur-sm sm:right-3 sm:top-3">
+        <span className="absolute right-2.5 top-2.5 rounded-lg bg-black/55 px-2 py-1 text-[10px] font-bold uppercase tracking-normal text-white backdrop-blur-sm sm:right-3 sm:top-3">
           {video.package}
         </span>
 
@@ -311,19 +316,29 @@ function VideoTestimonialCard({ video }: { video: VideoTestimonial }) {
           </p>
         </div>
       </div>
-    </a>
+    </button>
   );
 }
 
 function VideoTestimonialsRow() {
+  const [activeVideo, setActiveVideo] = useState<VideoTestimonial | null>(null);
+
+  const openVideo = useCallback((video: VideoTestimonial) => {
+    setActiveVideo(video);
+  }, []);
+
+  const closeVideo = useCallback(() => {
+    setActiveVideo(null);
+  }, []);
+
   return (
     <div className="mt-14 sm:mt-16">
       <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <span className="text-[10px] font-extrabold uppercase tracking-wider text-coral">
+          <span className="text-[10px] font-extrabold uppercase tracking-normal text-coral">
             Video Stories
           </span>
-          <h3 className="mt-1.5 text-xl font-bold tracking-tight text-text-dark sm:text-2xl">
+          <h3 className="mt-1.5 text-xl font-bold tracking-normal text-text-dark sm:text-2xl">
             Watch graduates share their journey
           </h3>
         </div>
@@ -350,12 +365,24 @@ function VideoTestimonialsRow() {
               aria-hidden={loop === 1 ? true : undefined}
             >
               {videoTestimonials.map((video) => (
-                <VideoTestimonialCard key={`${loop}-${video.id}`} video={video} />
+                <VideoTestimonialCard
+                  key={`${loop}-${video.id}`}
+                  video={video}
+                  onPlay={openVideo}
+                />
               ))}
             </div>
           ))}
         </div>
       </div>
+
+      <YouTubeVideoModal
+        isOpen={activeVideo !== null}
+        onClose={closeVideo}
+        youtubeUrl={activeVideo?.youtubeUrl ?? null}
+        title={activeVideo ? `${activeVideo.name} — ${activeVideo.role}` : 'Video testimonial'}
+        subtitle={activeVideo?.location}
+      />
     </div>
   );
 }
@@ -372,10 +399,10 @@ export default function PlacementsAndReviews() {
       <div>
 
       <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
-          <span className="text-[10px] font-extrabold uppercase text-purple tracking-wider bg-purple/10 px-3.5 py-1.5 rounded-full">
+          <span className="text-[10px] font-extrabold uppercase text-purple tracking-normal bg-purple/10 px-3.5 py-1.5 rounded-full">
             Alumni Testimonials
           </span>
-          <h2 className="text-3xl sm:text-4xl font-bold text-text-dark tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-bold text-text-dark tracking-normal">
             Hear from our <span className="text-gradient">Successful Graduates</span>
           </h2>
         </div>

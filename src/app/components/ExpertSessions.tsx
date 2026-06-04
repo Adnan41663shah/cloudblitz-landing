@@ -19,7 +19,7 @@ function ExpertSessionCard({ expert }: { expert: ExpertSession }) {
           sizes="(max-width: 640px) 280px, (max-width: 768px) 300px, 320px"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-slate-950/10 to-transparent" />
-        <span className="absolute left-3 top-3 inline-flex items-center rounded-full border border-white/40 bg-white/95 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-wider text-coral shadow-sm backdrop-blur-sm sm:left-4 sm:top-4 sm:px-3 sm:py-1.5 sm:text-[10px]">
+        <span className="absolute left-3 top-3 inline-flex items-center rounded-full border border-white/40 bg-white/95 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-normal text-coral shadow-sm backdrop-blur-sm sm:left-4 sm:top-4 sm:px-3 sm:py-1.5 sm:text-[10px]">
           Expert Session
         </span>
       </div>
@@ -88,12 +88,12 @@ export default function ExpertSessions() {
 
       <div className="section-container relative py-14 sm:py-20 md:py-24">
         <header className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
-          <span className="inline-flex rounded-full bg-purple/10 px-3.5 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-purple">
+          <span className="inline-flex rounded-full bg-purple/10 px-3.5 py-1.5 text-[10px] font-extrabold uppercase tracking-normal text-purple">
             Expert Sessions
           </span>
           <h2
             id="expert-sessions-heading"
-            className="mt-3 text-xl font-bold tracking-tight text-text-dark sm:text-2xl md:text-[1.65rem]"
+            className="mt-3 text-xl font-bold tracking-normal text-text-dark sm:text-2xl md:text-[1.65rem]"
           >
             Weekly sessions with top <span className="text-gradient">INDUSTRY TALENT</span>
           </h2>

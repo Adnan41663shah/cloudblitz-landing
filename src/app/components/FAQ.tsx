@@ -27,10 +27,10 @@ export default function FAQ() {
 
       <div className="section-container relative">
         <header className="mx-auto mb-10 max-w-2xl space-y-3.5 text-center sm:mb-12">
-          <span className="inline-flex text-[10px] font-extrabold uppercase tracking-wider text-coral bg-coral/10 px-3.5 py-1.5 rounded-full">
+          <span className="inline-flex text-[10px] font-extrabold uppercase tracking-normal text-coral bg-coral/10 px-3.5 py-1.5 rounded-full">
             Support & clarity
           </span>
-          <h2 className="text-2xl font-bold tracking-tight text-text-dark sm:text-3xl md:text-4xl">
+          <h2 className="text-2xl font-bold tracking-normal text-text-dark sm:text-3xl md:text-4xl">
             Frequently Asked Questions
           </h2>
           <p className="text-sm leading-relaxed text-text-muted sm:text-base">

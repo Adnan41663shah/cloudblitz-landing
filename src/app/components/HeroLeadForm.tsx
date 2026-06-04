@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { CourseType } from '../types';
+import CourseSelectField, { getCourseDisplayName } from './CourseSelectField';
 
 interface HeroLeadFormProps {
   activeCourse: CourseType;
@@ -23,6 +24,7 @@ export default function HeroLeadForm({ activeCourse }: HeroLeadFormProps) {
   const [countryCode, setCountryCode] = useState('+91');
   const [phone, setPhone] = useState('');
   const [experience, setExperience] = useState('fresher');
+  const [course, setCourse] = useState<CourseType>(activeCourse);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
@@ -82,7 +84,7 @@ export default function HeroLeadForm({ activeCourse }: HeroLeadFormProps) {
           countryCode,
           phone,
           experience,
-          course: activeCourse,
+          course,
           purpose: 'consultation',
           landingForm: 'HeroLeadForm',
         }),
@@ -103,8 +105,8 @@ export default function HeroLeadForm({ activeCourse }: HeroLeadFormProps) {
     }
   };
 
-  const themeClass = activeCourse === 'cdec' ? 'border-coral/20 shadow-glow-coral' : 'border-purple/20 shadow-glow-purple';
-  const primaryColor = activeCourse === 'cdec' ? 'text-coral' : 'text-purple';
+  const themeClass = course === 'cdec' ? 'border-coral/20 shadow-glow-coral' : 'border-purple/20 shadow-glow-purple';
+  const primaryColor = course === 'cdec' ? 'text-coral' : 'text-purple';
 
   return (
     <div className={`relative w-full h-full max-w-[480px] lg:max-w-none mx-auto rounded-3xl border bg-white p-4 sm:p-4 lg:p-5 shadow-2xl transition-all duration-500 overflow-hidden flex flex-col ${themeClass}`}>
@@ -114,18 +116,16 @@ export default function HeroLeadForm({ activeCourse }: HeroLeadFormProps) {
       {!success ? (
         <>
           <div className="mb-4 lg:mb-5 shrink-0">
-            <h3 className="text-xl sm:text-2xl font-black text-text-dark tracking-tight leading-snug">
+            <h3 className="text-xl sm:text-xl tracking-normal leading-snug">
               Kickstart Your Tech Career
             </h3>
-            <p className="mt-1.5 text-xs sm:text-sm text-text-muted leading-relaxed font-semibold">
-              Lock in your free 1-on-1 expert mentorship session with our senior tech advisors.
-            </p>
+            
           </div>
 
           <form onSubmit={handleSubmit} className="flex-1 flex flex-col justify-between min-h-0 gap-4">
             <div className="space-y-3.5 sm:space-y-4">
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-text-medium mb-1">
+              <label className="block text-[11px] font-bold uppercase tracking-normal text-text-medium mb-1">
                 Full Name <span className={`${primaryColor} font-bold`}>*</span>
               </label>
               <input
@@ -133,13 +133,13 @@ export default function HeroLeadForm({ activeCourse }: HeroLeadFormProps) {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Amit Sharma"
-                className={`w-full rounded-2xl border ${errors.name ? 'border-red-500 bg-red-500/5' : 'border-border-light bg-slate-50/50'} px-4 py-2.5 sm:py-3 text-sm text-text-dark outline-none focus:${activeCourse === 'cdec' ? 'border-coral focus:ring-coral/20' : 'border-purple focus:ring-purple/20'} focus:ring-2 transition-all`}
+                className={`w-full rounded-2xl border ${errors.name ? 'border-red-500 bg-red-500/5' : 'border-border-light bg-slate-50/50'} px-4 py-2.5 sm:py-3 text-sm text-text-dark outline-none focus:${course === 'cdec' ? 'border-coral focus:ring-coral/20' : 'border-purple focus:ring-purple/20'} focus:ring-2 transition-all`}
               />
               {errors.name && <p className="mt-1 text-xs font-medium text-red-500">{errors.name}</p>}
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-text-medium mb-1">
+              <label className="block text-[11px] font-bold uppercase tracking-normal text-text-medium mb-1">
                 Email Address <span className="text-text-muted text-[10px] font-normal lowercase">(optional)</span>
               </label>
               <input
@@ -147,13 +147,13 @@ export default function HeroLeadForm({ activeCourse }: HeroLeadFormProps) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@company.com"
-                className={`w-full rounded-2xl border ${errors.email ? 'border-red-500 bg-red-500/5' : 'border-border-light bg-slate-50/50'} px-4 py-2.5 sm:py-3 text-sm text-text-dark outline-none focus:${activeCourse === 'cdec' ? 'border-coral focus:ring-coral/20' : 'border-purple focus:ring-purple/20'} focus:ring-2 transition-all`}
+                className={`w-full rounded-2xl border ${errors.email ? 'border-red-500 bg-red-500/5' : 'border-border-light bg-slate-50/50'} px-4 py-2.5 sm:py-3 text-sm text-text-dark outline-none focus:${course === 'cdec' ? 'border-coral focus:ring-coral/20' : 'border-purple focus:ring-purple/20'} focus:ring-2 transition-all`}
               />
               {errors.email && <p className="mt-1 text-xs font-medium text-red-500">{errors.email}</p>}
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-text-medium mb-1">
+              <label className="block text-[11px] font-bold uppercase tracking-normal text-text-medium mb-1">
                 Phone Number <span className={`${primaryColor} font-bold`}>*</span>
               </label>
               <div className="flex gap-2">
@@ -161,7 +161,7 @@ export default function HeroLeadForm({ activeCourse }: HeroLeadFormProps) {
                   <button
                     type="button"
                     onClick={() => setDropdownOpen(!dropdownOpen)}
-                    className={`w-full rounded-2xl border border-border-light bg-slate-50/50 px-3 py-2.5 sm:py-3 text-sm text-text-dark outline-none focus:${activeCourse === 'cdec' ? 'border-coral focus:ring-coral/20' : 'border-purple focus:ring-purple/20'} focus:ring-2 transition-all flex items-center justify-between font-semibold hover:bg-slate-100/50 cursor-pointer`}
+                    className={`w-full rounded-2xl border border-border-light bg-slate-50/50 px-3 py-2.5 sm:py-3 text-sm text-text-dark outline-none focus:${course === 'cdec' ? 'border-coral focus:ring-coral/20' : 'border-purple focus:ring-purple/20'} focus:ring-2 transition-all flex items-center justify-between font-semibold hover:bg-slate-100/50 cursor-pointer`}
                   >
                     <div className="flex items-center gap-1.5 min-w-0">
                       <img
@@ -186,7 +186,7 @@ export default function HeroLeadForm({ activeCourse }: HeroLeadFormProps) {
                             setCountryCode(c.code);
                             setDropdownOpen(false);
                           }}
-                          className={`w-full px-3 py-2.5 text-left text-xs text-text-dark hover:bg-slate-50 flex items-center justify-between transition-colors duration-150 cursor-pointer ${countryCode === c.code ? (activeCourse === 'cdec' ? 'bg-coral/5 text-coral font-semibold' : 'bg-purple/5 text-purple font-semibold') : 'font-medium'
+                          className={`w-full px-3 py-2.5 text-left text-xs text-text-dark hover:bg-slate-50 flex items-center justify-between transition-colors duration-150 cursor-pointer ${countryCode === c.code ? (course === 'cdec' ? 'bg-coral/5 text-coral font-semibold' : 'bg-purple/5 text-purple font-semibold') : 'font-medium'
                             }`}
                         >
                           <div className="flex items-center gap-1.5 min-w-0">
@@ -197,7 +197,7 @@ export default function HeroLeadForm({ activeCourse }: HeroLeadFormProps) {
                             />
                             <span className="truncate">{c.name}</span>
                           </div>
-                          <span className={countryCode === c.code ? (activeCourse === 'cdec' ? 'text-coral' : 'text-purple') : 'text-text-muted'}>
+                          <span className={countryCode === c.code ? (course === 'cdec' ? 'text-coral' : 'text-purple') : 'text-text-muted'}>
                             {c.code}
                           </span>
                         </button>
@@ -214,7 +214,7 @@ export default function HeroLeadForm({ activeCourse }: HeroLeadFormProps) {
                     if (val.length <= 10) setPhone(val);
                   }}
                   placeholder="10-digit number"
-                  className={`flex-1 min-w-0 rounded-2xl border ${errors.phone ? 'border-red-500 bg-red-500/5' : 'border-border-light bg-slate-50/50'} px-4 py-2.5 sm:py-3 text-sm text-text-dark outline-none focus:${activeCourse === 'cdec' ? 'border-coral focus:ring-coral/20' : 'border-purple focus:ring-purple/20'} focus:ring-2 transition-all tracking-wide`}
+                  className={`flex-1 min-w-0 rounded-2xl border ${errors.phone ? 'border-red-500 bg-red-500/5' : 'border-border-light bg-slate-50/50'} px-4 py-2.5 sm:py-3 text-sm text-text-dark outline-none focus:${course === 'cdec' ? 'border-coral focus:ring-coral/20' : 'border-purple focus:ring-purple/20'} focus:ring-2 transition-all tracking-normal`}
                 />
               </div>
               {errors.phone && <p className="mt-1 text-xs font-medium text-red-500">{errors.phone}</p>}
@@ -222,14 +222,14 @@ export default function HeroLeadForm({ activeCourse }: HeroLeadFormProps) {
 
             {/* Current Experience Level */}
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-text-medium mb-1">
+              <label className="block text-[11px] font-bold uppercase tracking-normal text-text-medium mb-1">
                 Current Experience <span className={`${primaryColor} font-bold`}>*</span>
               </label>
               <div className="relative">
                 <select
                   value={experience}
                   onChange={(e) => setExperience(e.target.value)}
-                  className={`w-full rounded-2xl border border-border-light bg-slate-50/50 px-4 py-2.5 sm:py-3 text-sm text-text-dark outline-none focus:${activeCourse === 'cdec' ? 'border-coral focus:ring-coral/20' : 'border-purple focus:ring-purple/20'} focus:ring-2 transition-all appearance-none cursor-pointer`}
+                  className={`w-full rounded-2xl border border-border-light bg-slate-50/50 px-4 py-2.5 sm:py-3 text-sm text-text-dark outline-none focus:${course === 'cdec' ? 'border-coral focus:ring-coral/20' : 'border-purple focus:ring-purple/20'} focus:ring-2 transition-all appearance-none cursor-pointer`}
                 >
                   <option value="fresher">Fresher / College Student</option>
                   <option value="1-3">1 - 3 Years Experience</option>
@@ -245,25 +245,7 @@ export default function HeroLeadForm({ activeCourse }: HeroLeadFormProps) {
               </div>
             </div>
 
-            <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-text-medium mb-1">
-                Selected Course
-              </label>
-              <div className={`flex items-center gap-3 p-3 rounded-2xl border ${activeCourse === 'cdec'
-                ? 'border-coral/20 bg-coral/5 text-coral'
-                : 'border-purple/20 bg-purple/5 text-purple'
-                }`}>
-                <div className={`h-10 w-10 rounded-xl flex items-center justify-center font-bold text-[11px] shrink-0 shadow-sm ${activeCourse === 'cdec' ? 'bg-gradient-to-br from-coral to-pink-500 text-white' : 'bg-gradient-to-br from-purple to-indigo-600 text-white'
-                  }`}>
-                  {activeCourse === 'cdec' ? 'CB' : 'DS'}
-                </div>
-                <div className="min-w-0 flex-1">
-                  <span className="block text-sm font-bold truncate leading-tight text-text-dark">
-                    {activeCourse === 'cdec' ? 'Cloud DevOps Engineering (CDEC)' : 'Expert in Data Science & AI (X-DSAAI)'}
-                  </span>
-                </div>
-              </div>
-            </div>
+            <CourseSelectField value={course} onChange={setCourse} accentCourse={course} />
 
             {errors.submit && (
               <p className="text-xs font-bold text-red-500 text-center bg-red-500/5 p-3 rounded-2xl border border-red-500/10">
@@ -275,7 +257,7 @@ export default function HeroLeadForm({ activeCourse }: HeroLeadFormProps) {
             <button
               type="submit"
               disabled={loading}
-              className="w-full flex items-center justify-center gap-2 rounded-2xl bg-gradient-brand py-3 sm:py-3.5 text-sm sm:text-base font-black text-white shadow-lg shadow-coral/20 hover:shadow-coral/35 active:scale-[0.98] transition-all disabled:opacity-50 cursor-pointer shrink-0"
+              className="w-full flex items-center justify-center gap-2 rounded-2xl bg-gradient-brand py-3 sm:py-3.5 text-sm sm:text-base text-white shadow-lg shadow-coral/20 hover:shadow-coral/35 active:scale-[0.98] transition-all disabled:opacity-50 cursor-pointer shrink-0"
             >
               {loading ? (
                 <>
@@ -303,9 +285,9 @@ export default function HeroLeadForm({ activeCourse }: HeroLeadFormProps) {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
             </svg>
           </div>
-          <h3 className="text-2xl font-black text-text-dark tracking-tight">Application Received!</h3>
+          <h3 className="text-2xl font-black text-text-dark tracking-normal">Application Received!</h3>
           <p className="mt-3 text-sm text-text-muted max-w-sm leading-relaxed">
-            Congratulations <strong>{name}</strong>! Your inquiry for <strong>{activeCourse === 'cdec' ? 'Cloud DevOps (CDEC)' : 'Data Science & AI (X-DSAAI)'}</strong> is confirmed. An expert counselor will contact you shortly.
+            Congratulations <strong>{name}</strong>! Your inquiry for <strong>{getCourseDisplayName(course, true)}</strong> is confirmed. An expert counselor will contact you shortly.
           </p>
         </div>
       )}

@@ -118,7 +118,7 @@ function PartnershipOutcomes() {
       <CertifiedCirculatingBadge />
       <div className="relative z-10 flex h-full min-h-0 flex-1 flex-col justify-center pr-9 text-center sm:pr-10 sm:text-left lg:justify-between lg:py-0.5 lg:pr-12">
         <div className="shrink-0">
-          <span className="inline-flex items-center justify-center gap-1.5 self-center rounded-full bg-purple/10 px-2.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-purple sm:self-start sm:text-[10px]">
+          <span className="inline-flex items-center justify-center gap-1.5 self-center rounded-full bg-purple/10 px-2.5 py-0.5 text-[9px] font-extrabold uppercase tracking-normal text-purple sm:self-start sm:text-[10px]">
             What you&apos;ll get
           </span>
           <h3 className="mt-1.5 text-sm font-bold leading-snug text-text-dark sm:mt-2 sm:text-[15px] lg:text-base">
@@ -258,7 +258,7 @@ export default function IITAdvantages() {
             <div className="mx-auto flex h-full w-full max-w-xl flex-col text-left lg:mx-0 lg:max-w-none">
               <div className="inline-flex items-center gap-2 rounded-full border border-border-light/80 bg-gradient-to-r from-coral/[0.08] via-white to-purple/[0.1] px-3.5 py-1 shadow-sm sm:px-4 sm:py-1.5">
                 <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-coral" aria-hidden />
-                <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-text-medium sm:text-[10px]">
+                <span className="text-[9px] font-bold uppercase tracking-normal text-text-medium sm:text-[10px]">
                   Strategic Partnership
                 </span>
                 <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-purple" aria-hidden />
@@ -266,7 +266,7 @@ export default function IITAdvantages() {
 
               <h2
                 id="iit-advantages-heading"
-                className="mt-3 text-xl font-bold tracking-tight text-text-dark sm:mt-3.5 sm:text-2xl lg:text-[1.75rem] lg:leading-tight"
+                className="mt-3 text-xl font-bold tracking-normal text-text-dark sm:mt-3.5 sm:text-2xl lg:text-[1.75rem] lg:leading-tight"
               >
                 Driving Innovation Together
               </h2>

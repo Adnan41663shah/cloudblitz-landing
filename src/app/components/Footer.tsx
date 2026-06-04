@@ -111,7 +111,7 @@ export default function Footer({ setActiveCourse, openModal }: FooterProps) {
 
         {/* Link Columns */}
         <div className="col-span-1 sm:col-span-1 lg:col-span-2 space-y-3">
-          <h4 className="text-xs font-extrabold uppercase tracking-wider text-text-dark">DevOps Pathway</h4>
+          <h4 className="text-xs font-extrabold uppercase tracking-normal text-text-dark">DevOps Pathway</h4>
           <ul className="text-[11px] sm:text-xs text-text-medium space-y-2.5 font-medium">
             <li>
               <a
@@ -144,7 +144,7 @@ export default function Footer({ setActiveCourse, openModal }: FooterProps) {
         </div>
 
         <div className="col-span-1 sm:col-span-1 lg:col-span-2 space-y-3">
-          <h4 className="text-xs font-extrabold uppercase tracking-wider text-text-dark">Data Science Pathway</h4>
+          <h4 className="text-xs font-extrabold uppercase tracking-normal text-text-dark">Data Science Pathway</h4>
           <ul className="text-[11px] sm:text-xs text-text-medium space-y-2.5 font-medium">
             <li>
               <a
@@ -178,7 +178,7 @@ export default function Footer({ setActiveCourse, openModal }: FooterProps) {
 
         {/* Branches Column — full width below md columns, then 4 cols on lg for readable names */}
         <div className="col-span-1 sm:col-span-2 lg:col-span-4 space-y-3 min-w-0">
-          <h4 className="text-xs font-extrabold uppercase tracking-wider text-text-dark">Our Campuses</h4>
+          <h4 className="text-xs font-extrabold uppercase tracking-normal text-text-dark">Our Campuses</h4>
           <ul className="grid grid-cols-1 min-[400px]:grid-cols-2 sm:grid-cols-2 lg:grid-cols-2 gap-x-6 gap-y-2.5 text-[11px] sm:text-xs text-text-medium font-medium">
             {CAMPUS_BRANCHES.map((campus) =>
               campus.isSoon || !campus.mapsUrl ? (
@@ -187,7 +187,7 @@ export default function Footer({ setActiveCourse, openModal }: FooterProps) {
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-300" />
                     <span className="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 leading-snug">
                       <span className="whitespace-normal">{campus.name}</span>
-                      <span className="rounded bg-amber-100 px-1 py-0.5 text-[8px] font-black leading-none tracking-wider text-amber-700">
+                      <span className="rounded bg-amber-100 px-1 py-0.5 text-[8px] font-black leading-none tracking-normal text-amber-700">
                         SOON
                       </span>
                     </span>

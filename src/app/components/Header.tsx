@@ -40,7 +40,7 @@ export default function Header({
           <div className="flex flex-nowrap items-center justify-center sm:justify-start gap-1.5 min-w-0 relative z-10 text-center sm:text-left w-full sm:w-auto">
             <div className="flex items-center gap-1 justify-center sm:justify-start min-w-0 shrink">
               <span className="flex h-1.5 w-1.5 rounded-full bg-yellow-400 animate-ping shrink-0" />
-              <span className="tracking-tighter min-[370px]:tracking-tight font-extrabold text-[9px] min-[360px]:text-[9.5px] min-[380px]:text-[10px] sm:text-xs truncate">
+              <span className="tracking-normal font-extrabold text-[9px] min-[360px]:text-[9.5px] min-[380px]:text-[10px] sm:text-xs truncate">
                 {promoText || '✨ May Special: Get 27% OFF + Free 1-on-1 Mock Interviews!'}
               </span>
             </div>
