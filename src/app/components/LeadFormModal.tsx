@@ -216,8 +216,8 @@ export default function LeadFormModal({ isOpen, onClose, preselectedCourse, purp
         onClick={onClose}
       />
 
-      {/* Modal Container - increased max-width to lg (512px) and increased padding to p-5/sm:p-7 */}
-      <div className="relative w-full max-w-lg transform overflow-hidden rounded-3xl border border-border-light bg-white p-5 text-left shadow-2xl transition-all sm:p-7 animate-scale-up">
+      {/* Modal Container - scrollable max height on mobile to prevent cut-off, with optimized padding */}
+      <div className="relative w-full max-w-lg transform overflow-y-auto max-h-[92vh] sm:overflow-hidden rounded-3xl border border-border-light bg-white p-4 sm:p-7 text-left shadow-2xl transition-all animate-scale-up">
         {/* Close Button */}
         <button
           onClick={onClose}
@@ -232,34 +232,34 @@ export default function LeadFormModal({ isOpen, onClose, preselectedCourse, purp
         {!success ? (
           <>
             {/* Header Section - condensed margins and slightly scaled down copy */}
-            <div className="mb-4">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-coral/10 px-2.5 py-0.5 text-[11px] font-bold text-coral">
+            <div className="mb-3 sm:mb-4">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-coral/10 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold text-coral">
                 <span className="flex h-1.5 w-1.5 rounded-full bg-coral animate-pulse" />
                 Special Batch Registration Open
               </span>
-              <h3 className="mt-1.5 text-xl sm:text-2xl font-black text-text-dark tracking-wider leading-snug">
+              <h3 className="mt-1 text-lg sm:text-2xl font-black text-text-dark tracking-wider leading-snug">
                 {headingText}
               </h3>
-              <p className="mt-1 text-xs sm:text-sm text-text-muted leading-relaxed font-semibold">
+              <p className="mt-0.5 text-[11px] sm:text-sm text-text-muted leading-relaxed font-semibold">
                 {descriptionText}
               </p>
               {purpose === 'offer' && (
-                <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-coral/10 via-purple/10 to-indigo-900/10 border border-coral/20 p-3.5 mt-2.5">
-                  <div className="absolute inset-0 bg-white/5 bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.05)_50%,transparent_75%)] bg-[length:250px_250px] animate-shimmer pointer-events-none" />
-                  <span className="block text-[9px] font-black text-coral uppercase tracking-widest mb-1.5">
+                <div className="relative overflow-hidden rounded-xl sm:rounded-2xl bg-gradient-to-r from-coral/10 via-purple/10 to-indigo-900/10 border border-coral/20 p-2.5 sm:p-3.5 mt-2">
+                  <div className="absolute inset-0 bg-white/5 bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.15)_50%,transparent_75%)] bg-[length:250px_250px] animate-shimmer pointer-events-none" />
+                  <span className="block text-[8.5px] sm:text-[9px] font-black text-coral uppercase tracking-widest mb-1">
                     Active Promotional Offer
                   </span>
-                  <span className="text-xs sm:text-sm font-black text-text-dark tracking-tight leading-snug block">
+                  <span className="text-[11px] sm:text-sm font-black text-text-dark tracking-tight leading-snug block">
                     {promoText || "✨ May Special: Get 27% OFF + Free 1-on-1 Mock Interviews!"}
                   </span>
                 </div>
               )}
             </div>
 
-            {/* Form - adjusted spacing to space-y-3.5 */}
-            <form onSubmit={handleSubmit} className="space-y-3.5">
+            {/* Form - condensed space-y on mobile */}
+            <form onSubmit={handleSubmit} className="space-y-2.5 sm:space-y-3.5">
               <div>
-                <label className="block text-[11.5px] font-bold uppercase tracking-wider text-text-medium mb-1">
+                <label className="block text-[10.5px] sm:text-[11.5px] font-bold uppercase tracking-wider text-text-medium mb-0.5 sm:mb-1">
                   Full Name <span className="text-coral font-bold">*</span>
                 </label>
                 <input
@@ -267,46 +267,46 @@ export default function LeadFormModal({ isOpen, onClose, preselectedCourse, purp
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Amit Sharma"
-                  className={`w-full rounded-2xl border ${errors.name ? 'border-red-500 bg-red-500/5' : 'border-border-light bg-slate-50/50'} px-3.5 py-2 text-sm sm:text-base text-text-dark outline-none focus:border-coral focus:ring-2 focus:ring-coral/20 transition-all`}
+                  className={`w-full rounded-xl sm:rounded-2xl border ${errors.name ? 'border-red-500 bg-red-500/5' : 'border-border-light bg-slate-50/50'} px-3 sm:px-3.5 py-1.5 sm:py-2 text-xs sm:text-base text-text-dark outline-none focus:border-coral focus:ring-2 focus:ring-coral/20 transition-all`}
                 />
                 {errors.name && <p className="mt-0.5 text-xs font-medium text-red-500">{errors.name}</p>}
               </div>
 
               <div>
-                <label className="block text-[11.5px] font-bold uppercase tracking-wider text-text-medium mb-1">
-                  Email Address <span className="text-text-muted text-[10px] font-normal lowercase">(optional)</span>
+                <label className="block text-[10.5px] sm:text-[11.5px] font-bold uppercase tracking-wider text-text-medium mb-0.5 sm:mb-1">
+                  Email Address <span className="text-text-muted text-[9px] sm:text-[10px] font-normal lowercase">(optional)</span>
                 </label>
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@company.com"
-                  className={`w-full rounded-2xl border ${errors.email ? 'border-red-500 bg-red-500/5' : 'border-border-light bg-slate-50/50'} px-3.5 py-2 text-sm sm:text-base text-text-dark outline-none focus:border-coral focus:ring-2 focus:ring-coral/20 transition-all`}
+                  className={`w-full rounded-xl sm:rounded-2xl border ${errors.email ? 'border-red-500 bg-red-500/5' : 'border-border-light bg-slate-50/50'} px-3 sm:px-3.5 py-1.5 sm:py-2 text-xs sm:text-base text-text-dark outline-none focus:border-coral focus:ring-2 focus:ring-coral/20 transition-all`}
                 />
                 {errors.email && <p className="mt-0.5 text-xs font-medium text-red-500">{errors.email}</p>}
               </div>
 
               <div>
-                <label className="block text-[11.5px] font-bold uppercase tracking-wider text-text-medium mb-1">
+                <label className="block text-[10.5px] sm:text-[11.5px] font-bold uppercase tracking-wider text-text-medium mb-0.5 sm:mb-1">
                   Phone Number <span className="text-coral font-bold">*</span>
                 </label>
-                <div className="flex gap-2">
+                <div className="flex gap-1.5 sm:gap-2">
                   {/* Country Code Dropdown selector */}
-                  <div className="relative shrink-0 w-[105px]" ref={dropdownRef}>
+                  <div className="relative shrink-0 w-[85px] sm:w-[105px]" ref={dropdownRef}>
                     <button
                       type="button"
                       onClick={() => setDropdownOpen(!dropdownOpen)}
-                      className="w-full rounded-2xl border border-border-light bg-slate-50/50 px-2.5 py-2 text-sm sm:text-base text-text-dark outline-none focus:border-coral focus:ring-2 focus:ring-coral/20 transition-all flex items-center justify-between font-semibold hover:bg-slate-100/50 cursor-pointer shadow-sm"
+                      className="w-full rounded-xl sm:rounded-2xl border border-border-light bg-slate-50/50 px-2 sm:px-2.5 py-1.5 sm:py-2 text-xs sm:text-base text-text-dark outline-none focus:border-coral focus:ring-2 focus:ring-coral/20 transition-all flex items-center justify-between font-semibold hover:bg-slate-100/50 cursor-pointer shadow-sm"
                     >
-                      <div className="flex items-center gap-1.5 min-w-0">
+                      <div className="flex items-center gap-1 sm:gap-1.5 min-w-0">
                         <img
                           src={`https://flagcdn.com/w40/${selectedCountry.flag}.png`}
                           alt={`${selectedCountry.name} flag`}
-                          className="h-3 w-4.5 object-cover rounded-[1px] shadow-sm shrink-0 border border-slate-200"
+                          className="h-2.5 w-3.5 sm:h-3 sm:w-4.5 object-cover rounded-[1px] shadow-sm shrink-0 border border-slate-200"
                         />
                         <span className="truncate">{selectedCountry.code}</span>
                       </div>
-                      <svg className={`h-2.5 w-2.5 text-text-muted transition-transform duration-200 ${dropdownOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <svg className={`h-2 w-2 sm:h-2.5 sm:w-2.5 text-text-muted transition-transform duration-200 ${dropdownOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
                       </svg>
                     </button>
@@ -350,29 +350,29 @@ export default function LeadFormModal({ isOpen, onClose, preselectedCourse, purp
                       if (val.length <= 10) setPhone(val);
                     }}
                     placeholder="10-digit number"
-                    className={`flex-1 min-w-0 rounded-2xl border ${errors.phone ? 'border-red-500 bg-red-500/5' : 'border-border-light bg-slate-50/50'} px-3.5 py-2 text-sm sm:text-base text-text-dark outline-none focus:border-coral focus:ring-2 focus:ring-coral/20 transition-all font-mono tracking-wider`}
+                    className={`flex-1 min-w-0 rounded-xl sm:rounded-2xl border ${errors.phone ? 'border-red-500 bg-red-500/5' : 'border-border-light bg-slate-50/50'} px-3 sm:px-3.5 py-1.5 sm:py-2 text-xs sm:text-base text-text-dark outline-none focus:border-coral focus:ring-2 focus:ring-coral/20 transition-all tracking-wide`}
                   />
                 </div>
                 {errors.phone && <p className="mt-0.5 text-xs font-medium text-red-500">{errors.phone}</p>}
               </div>
 
               <div>
-                <label className="block text-[11.5px] font-bold uppercase tracking-wider text-text-medium mb-1">
+                <label className="block text-[10.5px] sm:text-[11.5px] font-bold uppercase tracking-wider text-text-medium mb-0.5 sm:mb-1">
                   Selected Course (Auto-Extracted)
                 </label>
-                <div className={`flex items-center gap-2.5 p-2.5 rounded-2xl border ${course === 'cdec'
+                <div className={`flex items-center gap-2 sm:gap-2.5 p-1.5 sm:p-2.5 rounded-xl sm:rounded-2xl border ${course === 'cdec'
                     ? 'border-coral/20 bg-coral/5 text-coral'
                     : 'border-purple/20 bg-purple/5 text-purple'
                   }`}>
-                  <div className={`h-8.5 w-8.5 rounded-xl flex items-center justify-center font-bold text-[10.5px] shrink-0 shadow-sm ${course === 'cdec' ? 'bg-gradient-to-br from-coral to-pink-500 text-white' : 'bg-gradient-to-br from-purple to-indigo-600 text-white'
+                  <div className={`h-7 w-7 sm:h-8.5 sm:w-8.5 rounded-lg sm:rounded-xl flex items-center justify-center font-bold text-[9px] sm:text-[10.5px] shrink-0 shadow-sm ${course === 'cdec' ? 'bg-gradient-to-br from-coral to-pink-500 text-white' : 'bg-gradient-to-br from-purple to-indigo-600 text-white'
                     }`}>
                     {course === 'cdec' ? 'CB' : 'DS'}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <span className="block text-sm font-bold truncate leading-tight text-text-dark">
+                    <span className="block text-xs sm:text-sm font-bold truncate leading-tight text-text-dark">
                       {course === 'cdec' ? 'Cloud DevOps Engineering (CDEC)' : 'Expert in Data Science & AI (X-DSAAI)'}
                     </span>
-                    <span className="block text-[9.5px] text-text-muted mt-0.5">
+                    <span className="block text-[8.5px] sm:text-[9.5px] text-text-muted mt-0.5">
                       Program track synchronized automatically
                     </span>
                   </div>
@@ -380,13 +380,13 @@ export default function LeadFormModal({ isOpen, onClose, preselectedCourse, purp
               </div>
 
               <div>
-                <label className="block text-[11.5px] font-bold uppercase tracking-wider text-text-medium mb-1">
+                <label className="block text-[10.5px] sm:text-[11.5px] font-bold uppercase tracking-wider text-text-medium mb-0.5 sm:mb-1">
                   Current Experience Level
                 </label>
                 <select
                   value={experience}
                   onChange={(e) => setExperience(e.target.value)}
-                  className="w-full rounded-2xl border border-border-light bg-slate-50/50 px-3.5 py-2.5 text-sm sm:text-base text-text-dark outline-none focus:border-coral focus:ring-2 focus:ring-coral/20 transition-all cursor-pointer"
+                  className="w-full rounded-xl sm:rounded-2xl border border-border-light bg-slate-50/50 px-3 sm:px-3.5 py-1.5 sm:py-2.5 text-xs sm:text-base text-text-dark outline-none focus:border-coral focus:ring-2 focus:ring-coral/20 transition-all cursor-pointer"
                 >
                   <option value="fresher">College Student / Fresher</option>
                   <option value="junior">Junior Developer / Engineer (1 - 3 Years)</option>
@@ -404,7 +404,7 @@ export default function LeadFormModal({ isOpen, onClose, preselectedCourse, purp
               <button
                 type="submit"
                 disabled={loading}
-                className="mt-2.5 w-full flex items-center justify-center gap-1.5 rounded-2xl bg-gradient-brand py-3 text-sm sm:text-base font-black text-white shadow-lg shadow-coral/20 hover:shadow-coral/35 active:scale-[0.98] transition-all disabled:opacity-50 cursor-pointer"
+                className="mt-1.5 sm:mt-2.5 w-full flex items-center justify-center gap-1.5 rounded-xl sm:rounded-2xl bg-gradient-brand py-2.5 sm:py-3 text-xs sm:text-base font-black text-white shadow-lg shadow-coral/20 hover:shadow-coral/35 active:scale-[0.98] transition-all disabled:opacity-50 cursor-pointer"
               >
                 {loading && purpose === 'syllabus' ? (
                   <>

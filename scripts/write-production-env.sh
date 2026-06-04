@@ -8,8 +8,6 @@ OUTPUT_FILE=".env.production"
 
 # Exact names used by the app — must match Amplify Console keys character-for-character
 REQUIRED_KEYS=(
-  MONGODB_URI
-  ADMIN_PASSWORD
   CRM_API_URL
 )
 

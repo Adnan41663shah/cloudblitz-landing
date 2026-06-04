@@ -5,6 +5,6 @@ export async function generateMetadata() {
   return generateCourseMetadata('X-DSAAI');
 }
 
-export default function XDSAAIPage() {
-  return <Home initialCourse="X-DSAAI" />;
+export default function DataSciencePage() {
+  return <Home key="X-DSAAI" initialCourse="X-DSAAI" />;
 }

@@ -95,6 +95,9 @@ export function CardStarsBackground({
 
   const handleMouseMove = React.useCallback(
     (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
+      if (typeof window !== 'undefined' && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        return;
+      }
       const rect = e.currentTarget.getBoundingClientRect();
       const centerX = rect.left + rect.width / 2;
       const centerY = rect.top + rect.height / 2;
@@ -117,12 +120,12 @@ export function CardStarsBackground({
   return (
     <div
       className={cn(
-        "relative overflow-hidden w-full h-full rounded-3xl p-5 border shadow-xl transition-all duration-300 hover:-translate-y-1.5 cursor-pointer select-none",
+        "relative overflow-hidden w-full h-full rounded-3xl p-5 border shadow-xl transition-all duration-300 select-none",
         "bg-gradient-to-br from-slate-950 to-slate-900",
-        glowColor === "coral" && "border-coral/20 hover:border-coral/40 hover:shadow-coral/5",
-        glowColor === "purple" && "border-purple/20 hover:border-purple/40 hover:shadow-purple/5",
-        glowColor === "emerald" && "border-emerald-500/20 hover:border-emerald-500/40 hover:shadow-emerald-500/5",
-        glowColor === "blue" && "border-blue-500/20 hover:border-blue-500/40 hover:shadow-blue-500/5",
+        glowColor === "coral" && "border-coral/20 pointer-fine:hover:-translate-y-1.5 pointer-fine:hover:border-coral/40 pointer-fine:hover:shadow-coral/5",
+        glowColor === "purple" && "border-purple/20 pointer-fine:hover:-translate-y-1.5 pointer-fine:hover:border-purple/40 pointer-fine:hover:shadow-purple/5",
+        glowColor === "emerald" && "border-emerald-500/20 pointer-fine:hover:-translate-y-1.5 pointer-fine:hover:border-emerald-500/40 pointer-fine:hover:shadow-emerald-500/5",
+        glowColor === "blue" && "border-blue-500/20 pointer-fine:hover:-translate-y-1.5 pointer-fine:hover:border-blue-500/40 pointer-fine:hover:shadow-blue-500/5",
         className
       )}
       onMouseMove={handleMouseMove}

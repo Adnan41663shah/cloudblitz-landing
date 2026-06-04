@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  serverExternalPackages: ['nodemailer', 'mongodb'],
+  serverExternalPackages: ['nodemailer'],
   async rewrites() {
     return [
       {

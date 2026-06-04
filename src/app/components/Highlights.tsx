@@ -85,7 +85,7 @@ export default function Highlights() {
       </div>
 
       {/* Highlights Grid Container */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="section-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
           {/* Left Column: Heading and 2x2 Highlights Grid */}
@@ -96,7 +96,7 @@ export default function Highlights() {
               <span className="inline-flex items-center gap-1.5 rounded-full bg-coral/10 px-3 py-1 text-xs font-bold text-coral uppercase tracking-wider">
                 Engineered for Excellence
               </span>
-              <h2 className="text-3xl sm:text-4xl font-bold text-text-dark tracking-tight leading-tight font-display">
+              <h2 className="text-3xl sm:text-4xl font-bold text-text-dark tracking-tight leading-tight">
                 Engineered for <span className="text-gradient">Career Transitions</span>
               </h2>
               <p className="text-sm sm:text-base text-text-muted leading-relaxed font-normal">
@@ -105,7 +105,7 @@ export default function Highlights() {
             </div>
 
             {/* Grid layout for Highlight Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5.5">
+            <div className="grid grid-cols-2 sm:grid-cols-2 gap-5.5">
               {highlights.map((h) => (
                 <div
                   key={h.id}
@@ -122,10 +122,10 @@ export default function Highlights() {
                   </div>
 
                   {/* Title & Description Content */}
-                  <h3 className="text-base font-semibold text-text-dark mb-1.5 group-hover:text-coral transition-colors">
+                  <h3 className="text-base font-semibold text-text-dark mb-0 group-hover:text-coral transition-colors sm:mb-1.5">
                     {h.title}
                   </h3>
-                  <p className="text-[12.5px] text-text-medium leading-relaxed font-normal">
+                  <p className="hidden text-[12.5px] text-text-medium leading-relaxed font-normal sm:block">
                     {h.description}
                   </p>
                 </div>

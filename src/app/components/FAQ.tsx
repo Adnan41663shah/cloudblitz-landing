@@ -1,144 +1,108 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { FAQItem } from '../types';
+import React, { useId, useState } from 'react';
+import { DEFAULT_FAQ_ITEMS } from '../data/site-content';
 
-const faqItems: FAQItem[] = [
-  {
-    id: 1,
-    question: 'Who is eligible to join these courses? Do I need a technical coding background?',
-    answer: 'Our programs are engineered to support both beginners and intermediate developers. While prior programming exposure is helpful, it is NOT mandatory. The curriculums commence with standard fundamentals (Linux basics for DevOps, Python scripting for Data Science) before transitioning to production-level scaling.',
-    category: 'general'
-  },
-  {
-    id: 2,
-    question: 'How does the placement support system work? Is there a placement assurance?',
-    answer: 'We deliver comprehensive career acceleration services: resume optimization, portfolio design, LinkedIn profile audits, and dedicated weekly technical mock interviews. You also gain direct access to our exclusive network of over 400+ corporate hiring partners who prioritize interviewing our students.',
-    category: 'placement'
-  },
-  {
-    id: 3,
-    question: 'What is the schedule of the live classes? Can I balance it with a full-time job?',
-    answer: 'Absolutely. Over 70% of our active batches consist of working professionals. Classes are organized on weekends (Saturdays and Sundays) or late evenings on weekdays. All classes are live and interactive, and recorded high-definition sessions are published to your learning dashboard within 3 hours.',
-    category: 'curriculum'
-  },
-  {
-    id: 4,
-    question: 'Are there options for zero-interest EMI financing or discount scholarships?',
-    answer: 'Yes! We support the learner community by offering up to 27% scholarship discount options for registrations locked during active promotional campaigns. Zero-interest monthly installment plans (EMIs) spanning 6, 9, or 12 months are available through our leading financial partners.',
-    category: 'pricing'
-  },
-  {
-    id: 5,
-    question: 'Do I work on realistic industrial projects? What will be on my resume?',
-    answer: 'Yes. Our curriculums contain extensive capstone implementations mimicking enterprise architectures. You will deploy multi-region configurations, automate pipelines (CI/CD) on live instances for CDEC, or train transformers, configure RAG vector models, and launch dashboards for X-DSAAI.',
-    category: 'curriculum'
-  },
-  {
-    id: 6,
-    question: 'Is the course certificate globally accredited and verified?',
-    answer: 'Yes, upon successful completion of the capstone validation benchmarks and mock interview checks, you will receive a verifiable digital credential with unique identifiers that can be easily embedded in your LinkedIn profile, showing complete project alignment.',
-    category: 'general'
-  }
-];
+export default function FAQ() {
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const baseId = useId();
 
-interface FAQProps {
-  customFaqItems?: FAQItem[];
-}
-
-export default function FAQ({ customFaqItems }: FAQProps) {
-  const [activeCategory, setActiveCategory] = useState<'general' | 'placement' | 'curriculum' | 'pricing'>('general');
-  const [expandedFAQ, setExpandedFAQ] = useState<number | null>(null);
-
-  const categories = [
-    { id: 'general', label: 'Eligibility & General' },
-    { id: 'placement', label: 'Placements & Careers' },
-    { id: 'curriculum', label: 'Curriculum & Format' },
-    { id: 'pricing', label: 'EMI & Scholarships' }
-  ];
-
-  const currentFaqItems = customFaqItems || faqItems;
-  const filteredFAQs = currentFaqItems.filter((faq) => faq.category === activeCategory);
-
-  // Auto-expand first item in current category when filtered list changes
-  useEffect(() => {
-    if (filteredFAQs.length > 0 && expandedFAQ === null) {
-      setExpandedFAQ(filteredFAQs[0].id);
-    }
-  }, [filteredFAQs, expandedFAQ]);
-
-  const toggleFAQ = (id: number) => {
-    setExpandedFAQ(expandedFAQ === id ? null : id);
+  const toggleFAQ = (index: number) => {
+    setOpenIndex(openIndex === index ? null : index);
   };
 
   return (
-    <section id="faq" className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <section
+      id="faq"
+      className="relative border-t border-border-light py-16 sm:py-20 md:py-24"
+    >
+      <div
+        className="pointer-events-none absolute left-0 top-1/4 h-72 w-72 rounded-full bg-coral/5 blur-[100px]"
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute bottom-0 right-0 h-72 w-72 rounded-full bg-purple/5 blur-[100px]"
+        aria-hidden
+      />
 
-      {/* Title */}
-      <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
-        <h2 className="text-3xl sm:text-4xl font-bold text-text-dark tracking-tight font-display">
-          Frequently Asked <span className="text-gradient">Questions</span>
-        </h2>
-        <p className="text-sm sm:text-base text-text-muted">
-          Got questions? We have compiled responses to help you understand batch eligibility, schedules, placement procedures, and pricing policies.
-        </p>
-      </div>
+      <div className="section-container relative">
+        <header className="mx-auto mb-10 max-w-2xl space-y-3.5 text-center sm:mb-12">
+          <span className="inline-flex text-[10px] font-extrabold uppercase tracking-wider text-coral bg-coral/10 px-3.5 py-1.5 rounded-full">
+            Support & clarity
+          </span>
+          <h2 className="text-2xl font-bold tracking-tight text-text-dark sm:text-3xl md:text-4xl">
+            Frequently Asked Questions
+          </h2>
+          <p className="text-sm leading-relaxed text-text-muted sm:text-base">
+            Everything you need to know about our programs
+          </p>
+        </header>
 
-      {/* Tabs list & Accordions */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="mx-auto w-full max-w-6xl space-y-3 sm:space-y-3.5">
+          {DEFAULT_FAQ_ITEMS.map((item, index) => {
+            const isOpen = openIndex === index;
+            const panelId = `${baseId}-panel-${item.id}`;
+            const buttonId = `${baseId}-button-${item.id}`;
 
-        {/* Categories Navigation */}
-        <div className="lg:col-span-4 flex flex-row lg:flex-col gap-2.5 overflow-x-auto lg:overflow-x-visible pb-4 lg:pb-0 shrink-0 select-none">
-          {categories.map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => {
-                setActiveCategory(cat.id as any);
-                setExpandedFAQ(null);
-              }}
-              className={`flex-1 shrink-0 lg:shrink-1 text-left px-5 py-4 rounded-2xl border text-xs sm:text-sm font-bold tracking-tight whitespace-nowrap transition-all ${activeCategory === cat.id ? 'border-coral bg-coral/5 text-coral shadow-sm' : 'border-border-light bg-transparent text-text-medium hover:border-slate-300'}`}
-            >
-              {cat.label}
-            </button>
-          ))}
-        </div>
-
-        {/* FAQs Accordions list */}
-        <div className="lg:col-span-8 space-y-4">
-          {filteredFAQs.map((faq) => {
-            const isExpanded = expandedFAQ === faq.id;
             return (
-              <div
-                key={faq.id}
-                className={`rounded-2xl border transition-all duration-300 ${isExpanded ? 'border-purple bg-white shadow-md' : 'border-border-light bg-white/40 hover:bg-white'}`}
+              <article
+                key={item.id}
+                className={`rounded-2xl border bg-bg-card/95 shadow-sm transition-[border-color,box-shadow] duration-300 sm:rounded-3xl ${
+                  isOpen
+                    ? 'border-coral/25 shadow-md ring-1 ring-coral/10'
+                    : 'border-border-light hover:border-slate-300/90'
+                }`}
               >
                 <button
-                  onClick={() => toggleFAQ(faq.id)}
-                  className="w-full flex items-center justify-between p-5 text-left outline-none font-bold text-xs sm:text-sm text-text-dark"
-                  aria-expanded={isExpanded}
+                  type="button"
+                  id={buttonId}
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
+                  onClick={() => toggleFAQ(index)}
+                  className="flex w-full items-start justify-between gap-3 px-4 py-4 text-left sm:gap-4 sm:px-5 sm:py-5 md:px-6"
                 >
-                  <span className="pr-4 leading-relaxed">{faq.question}</span>
-                  <div className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-all ${isExpanded ? 'border-purple bg-purple text-white rotate-180' : 'border-border-light text-text-muted bg-white'}`}>
-                    <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
+                  <span className="min-w-0 flex-1 text-sm font-bold leading-snug text-text-dark sm:text-base">
+                    {item.question}
+                  </span>
+                  <span
+                    className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 sm:h-9 sm:w-9 ${
+                      isOpen
+                        ? 'rotate-180 border-coral/30 bg-coral/10 text-coral'
+                        : 'border-border-light bg-slate-50 text-text-muted'
+                    }`}
+                    aria-hidden
+                  >
+                    <svg
+                      className="h-4 w-4 sm:h-[18px] sm:w-[18px]"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth={2.5}
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
                     </svg>
-                  </div>
+                  </span>
                 </button>
 
-                {isExpanded && (
-                  <div className="px-5 pb-5 pt-1 border-t border-border-light bg-slate-50/50 rounded-b-2xl">
-                    <p className="text-xs sm:text-sm font-medium text-text-medium leading-relaxed mt-3">
-                      {faq.answer}
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={buttonId}
+                  className={`grid transition-[grid-template-rows] duration-300 ease-out ${
+                    isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+                  }`}
+                >
+                  <div className="min-h-0 overflow-hidden">
+                    <p className="border-t border-border-light/80 px-4 pb-4 pt-3 text-sm leading-relaxed text-text-medium sm:px-5 sm:pb-5 sm:pt-4 sm:text-[15px] md:px-6">
+                      {item.answer}
                     </p>
                   </div>
-                )}
-              </div>
+                </div>
+              </article>
             );
           })}
         </div>
-
       </div>
-
     </section>
   );
 }

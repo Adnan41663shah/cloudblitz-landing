@@ -82,10 +82,10 @@ export default function Footer({ setActiveCourse, openModal }: FooterProps) {
 
 
       {/* 2. Main Footer Grid info */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-8 items-start">
+      <div className="section-container py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
 
         {/* Info Column */}
-        <div className="col-span-1 sm:col-span-2 md:col-span-4 space-y-4">
+        <div className="col-span-1 sm:col-span-2 lg:col-span-4 space-y-4">
           <a
             href="https://cloudblitz.in/"
             target="_blank"
@@ -110,7 +110,7 @@ export default function Footer({ setActiveCourse, openModal }: FooterProps) {
         </div>
 
         {/* Link Columns */}
-        <div className="col-span-1 sm:col-span-1 md:col-span-3 lg:col-span-2 space-y-3">
+        <div className="col-span-1 sm:col-span-1 lg:col-span-2 space-y-3">
           <h4 className="text-xs font-extrabold uppercase tracking-wider text-text-dark">DevOps Pathway</h4>
           <ul className="text-[11px] sm:text-xs text-text-medium space-y-2.5 font-medium">
             <li>
@@ -143,7 +143,7 @@ export default function Footer({ setActiveCourse, openModal }: FooterProps) {
           </ul>
         </div>
 
-        <div className="col-span-1 sm:col-span-1 md:col-span-3 lg:col-span-3 space-y-3">
+        <div className="col-span-1 sm:col-span-1 lg:col-span-2 space-y-3">
           <h4 className="text-xs font-extrabold uppercase tracking-wider text-text-dark">Data Science Pathway</h4>
           <ul className="text-[11px] sm:text-xs text-text-medium space-y-2.5 font-medium">
             <li>
@@ -176,45 +176,45 @@ export default function Footer({ setActiveCourse, openModal }: FooterProps) {
           </ul>
         </div>
 
-        {/* Branches Column */}
-        <div className="col-span-1 sm:col-span-2 md:col-span-2 lg:col-span-3 space-y-3">
+        {/* Branches Column — full width below md columns, then 4 cols on lg for readable names */}
+        <div className="col-span-1 sm:col-span-2 lg:col-span-4 space-y-3 min-w-0">
           <h4 className="text-xs font-extrabold uppercase tracking-wider text-text-dark">Our Campuses</h4>
-          <div className="grid grid-cols-2 gap-x-4 gap-y-3 text-[11px] sm:text-xs text-text-medium font-medium">
+          <ul className="grid grid-cols-1 min-[400px]:grid-cols-2 sm:grid-cols-2 lg:grid-cols-2 gap-x-6 gap-y-2.5 text-[11px] sm:text-xs text-text-medium font-medium">
             {CAMPUS_BRANCHES.map((campus) =>
               campus.isSoon || !campus.mapsUrl ? (
-                <span
-                  key={campus.name}
-                  className="flex cursor-default items-center gap-1.5 opacity-70"
-                >
-                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-slate-300" />
-                  <span className="flex items-center gap-1 truncate">
-                    {campus.name}
-                    <span className="mt-0.5 rounded bg-amber-100 px-1 py-0.5 text-[8px] font-black leading-none tracking-wider text-amber-700">
-                      SOON
+                <li key={campus.name}>
+                  <span className="flex cursor-default items-start gap-1.5 opacity-70">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-300" />
+                    <span className="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 leading-snug">
+                      <span className="whitespace-normal">{campus.name}</span>
+                      <span className="rounded bg-amber-100 px-1 py-0.5 text-[8px] font-black leading-none tracking-wider text-amber-700">
+                        SOON
+                      </span>
                     </span>
                   </span>
-                </span>
+                </li>
               ) : (
-                <a
-                  key={campus.name}
-                  href={campus.mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Open ${campus.name} location in a new tab`}
-                  className="group flex cursor-pointer items-center gap-1.5 transition-colors hover:text-coral"
-                >
-                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-coral transition-colors group-hover:bg-coral" />
-                  <span className="truncate">{campus.name}</span>
-                </a>
+                <li key={campus.name}>
+                  <a
+                    href={campus.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open ${campus.name} location in a new tab`}
+                    className="group flex cursor-pointer items-start gap-1.5 transition-colors hover:text-coral"
+                  >
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-coral transition-colors group-hover:bg-coral" />
+                    <span className="whitespace-normal leading-snug">{campus.name}</span>
+                  </a>
+                </li>
               ),
             )}
-          </div>
+          </ul>
         </div>
 
       </div>
 
       {/* 3. Footer bottom copyright disclaimer */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-border-light flex flex-col sm:flex-row items-center justify-between text-[11px] sm:text-xs text-text-muted gap-4">
+      <div className="section-container pt-8 border-t border-border-light flex flex-col sm:flex-row items-center justify-between text-[11px] sm:text-xs text-text-muted gap-4">
         <div className="text-center sm:text-left">
           © {currentYear} CLOUDBLITZ Academic Networks. All rights reserved.
         </div>

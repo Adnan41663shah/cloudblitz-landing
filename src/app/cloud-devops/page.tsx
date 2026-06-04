@@ -5,6 +5,6 @@ export async function generateMetadata() {
   return generateCourseMetadata('cdec');
 }
 
-export default function CDECPage() {
-  return <Home initialCourse="cdec" />;
+export default function CloudDevOpsPage() {
+  return <Home key="cdec" initialCourse="cdec" />;
 }

@@ -1,4 +1,3 @@
-import { MongoClient } from 'mongodb';
 import nodemailer from 'nodemailer';
 
 export type CheckStatus = 'ok' | 'error' | 'warning' | 'skipped';
@@ -28,7 +27,6 @@ export type HealthReport = {
     notConfiguredServices: string[];
   };
   services: Record<string, ServiceCheckResult>;
-  /** Action items when status is degraded or unhealthy */
   nextSteps?: string[];
   amplifyHint?: string;
 };
@@ -60,8 +58,6 @@ async function withTimeout<T>(
 
 function checkEnvironment(): ServiceCheckResult {
   const keys = {
-    MONGODB_URI: !!trimEnv(process.env.MONGODB_URI),
-    ADMIN_PASSWORD: !!trimEnv(process.env.ADMIN_PASSWORD),
     CRM_API_URL: !!trimEnv(process.env.CRM_API_URL),
     EMAIL_USER: !!trimEnv(process.env.EMAIL_USER),
     EMAIL_PASS: !!trimEnv(process.env.EMAIL_PASS),
@@ -94,61 +90,6 @@ function checkEnvironment(): ServiceCheckResult {
         : `Missing variables: ${missing.join(', ')}`,
     details: keys,
   };
-}
-
-async function checkMongoDB(): Promise<ServiceCheckResult> {
-  const uri = trimEnv(process.env.MONGODB_URI);
-
-  if (!uri) {
-    return {
-      service: 'mongodb',
-      status: 'skipped',
-      configured: false,
-      message: 'MONGODB_URI is not set. Admin CMS and dynamic content will use fallbacks only.',
-    };
-  }
-
-  const started = Date.now();
-  let client: MongoClient | null = null;
-
-  try {
-    client = new MongoClient(uri, {
-      serverSelectionTimeoutMS: 8_000,
-      connectTimeoutMS: 8_000,
-    });
-
-    await withTimeout('MongoDB connect', PROBE_TIMEOUT_MS, () => client!.connect());
-    await withTimeout('MongoDB ping', PROBE_TIMEOUT_MS, () => client!.db().admin().ping());
-
-    const doc = await client
-      .db()
-      .collection('site_content')
-      .findOne({ key: 'landing_page' }, { projection: { key: 1 } });
-
-    return {
-      service: 'mongodb',
-      status: 'ok',
-      configured: true,
-      message: 'Connected, ping succeeded, and site_content collection is readable.',
-      latencyMs: Date.now() - started,
-      details: {
-        hasLandingContent: !!doc,
-      },
-    };
-  } catch (error) {
-    return {
-      service: 'mongodb',
-      status: 'error',
-      configured: true,
-      message: errorMessage(error),
-      latencyMs: Date.now() - started,
-      details: {
-        hint: 'Check MongoDB Atlas Network Access allows AWS (0.0.0.0/0) and URI is correct.',
-      },
-    };
-  } finally {
-    await client?.close().catch(() => undefined);
-  }
 }
 
 async function checkCrm(): Promise<ServiceCheckResult> {
@@ -206,7 +147,6 @@ async function checkCrm(): Promise<ServiceCheckResult> {
         };
       }
 
-      // 404 on /health alone is normal — keep probing. 405 on form route = server is up.
       if (response.status < 500) {
         softHit = { url, status: response.status };
         continue;
@@ -327,39 +267,6 @@ async function checkEmail(): Promise<ServiceCheckResult> {
   }
 }
 
-function checkAdmin(): ServiceCheckResult {
-  const adminPassword = trimEnv(process.env.ADMIN_PASSWORD);
-  const fallback = 'password123';
-
-  if (!adminPassword) {
-    return {
-      service: 'admin',
-      status: 'warning',
-      configured: false,
-      message: `ADMIN_PASSWORD is not set. All admin routes use fallback "${fallback}" — set ADMIN_PASSWORD in Amplify for production.`,
-      details: {
-        fallback,
-      },
-    };
-  }
-
-  if (adminPassword.length < 8) {
-    return {
-      service: 'admin',
-      status: 'warning',
-      configured: true,
-      message: 'ADMIN_PASSWORD is set but shorter than 8 characters. Consider a stronger password.',
-    };
-  }
-
-  return {
-    service: 'admin',
-    status: 'ok',
-    configured: true,
-    message: 'ADMIN_PASSWORD is configured for admin login and verify routes.',
-  };
-}
-
 function buildSummary(services: ServiceCheckResult[]): HealthReport['summary'] {
   const workingServices: string[] = [];
   const failedServices: string[] = [];
@@ -406,15 +313,13 @@ function resolveOverallStatus(
 }
 
 export async function runHealthChecks(): Promise<HealthReport> {
-  const [environment, mongodb, crm, email, admin] = await Promise.all([
+  const [environment, crm, email] = await Promise.all([
     Promise.resolve(checkEnvironment()),
-    checkMongoDB(),
     checkCrm(),
     checkEmail(),
-    Promise.resolve(checkAdmin()),
   ]);
 
-  const serviceList = [environment, mongodb, crm, email, admin];
+  const serviceList = [environment, crm, email];
   const summary = buildSummary(serviceList);
   const status = resolveOverallStatus(summary);
 
@@ -423,9 +328,7 @@ export async function runHealthChecks(): Promise<HealthReport> {
     services[s.service] = s;
   }
 
-  const coreEnvMissing =
-    !services.environment?.details?.MONGODB_URI &&
-    !services.environment?.details?.CRM_API_URL;
+  const coreEnvMissing = !services.environment?.details?.CRM_API_URL;
 
   const amplifyHint = coreEnvMissing
     ? 'On AWS Amplify, environment variables must be written to .env.production before `next build` (see amplify.yml and AMPLIFY_DEPLOY.md).'

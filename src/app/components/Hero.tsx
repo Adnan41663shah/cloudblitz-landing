@@ -1,11 +1,12 @@
 'use client';
 
+import Image from 'next/image';
+import iitLogo from '../assets/iit.webp';
 import { CourseType } from '../types';
 import HeroLeadForm from './HeroLeadForm';
 import { CardStarsBackground } from '@/components/ui/card-stars';
 import { useCursorGlow } from '../hooks/useCursorGlow';
 import {
-  HeroRevealDescription,
   HeroRevealHeading,
   HeroRevealLine,
 } from './HeroRevealText';
@@ -34,12 +35,8 @@ export default function Hero({
     <section
       id="hero"
       ref={heroRef}
-      className="relative isolate w-full overflow-hidden border-b border-slate-100 pt-4 pb-12 sm:pt-6 sm:pb-16 lg:pt-8 lg:pb-24"
+      className="relative isolate w-full overflow-hidden py-0 flex flex-col justify-center bg-transparent"
     >
-      <div
-        className="pointer-events-none absolute inset-0 z-0 bg-bg-main bg-dot-pattern"
-        aria-hidden
-      />
 
       <div
         ref={glowRef}
@@ -47,225 +44,194 @@ export default function Hero({
         className={`cursor-glow hero-cursor-glow hero-cursor-glow--${glowVariant} cursor-glow--${glowVariant}`}
       />
 
-      <div className="relative z-[2] w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="section-container z-[2] pt-2 sm:pt-3 lg:pt-4 pb-2 lg:pb-4">
 
-        {/* Layout Grid: Left Content, Right Live Workspace Dashboard */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        {/* Layout Grid: Left Content Card, Right Form Card — fits first viewport on lg+ */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-stretch lg:min-h-[calc(100dvh-118px)]">
 
-          {/* LEFT COLUMN: Headings, trust bullets & premium CTAs */}
-          <div className="lg:col-span-6 flex flex-col items-start space-y-6 sm:space-y-8">
+          {/* LEFT COLUMN: Headings, trust bullets & premium CTAs wrapped in matching card */}
+          <div className={`order-2 lg:order-1 lg:col-span-7 flex flex-col rounded-3xl border bg-white p-4 sm:p-4 lg:p-5 shadow-2xl transition-all duration-500 overflow-hidden relative ${
+            activeCourse === 'cdec' ? 'border-coral/20 shadow-glow-coral' : 'border-purple/20 shadow-glow-purple'
+          }`}>
+            {/* Decorative gradient top bar */}
+            <div className="absolute top-0 left-0 right-0 h-1.5 w-full bg-gradient-brand" />
 
-            {/* Live Program Badge */}
-            <div className="inline-flex items-center gap-2.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-bold text-text-dark border border-slate-200/60 shadow-sm">
-              <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="uppercase tracking-widest text-[9px] font-black text-text-muted">Interactive Classroom to Corporate Track</span>
-            </div>
+           
 
-            {/* Headings & description — left-to-right mask reveal */}
-            <div className="space-y-4">
-              {activeCourse === 'cdec' ? (
-                <HeroRevealHeading
-                  revealKey="cdec-heading"
-                  className="text-4xl sm:text-5xl lg:text-[50px] font-bold tracking-wider text-text-dark leading-[1.08] font-display"
-                >
-                  <HeroRevealLine lineKey={`${activeCourse}-h1`} delay={0}>
-                    Become a
-                  </HeroRevealLine>
-                  <HeroRevealLine lineKey={`${activeCourse}-h2`} delay={0.12}>
-                    <span className="text-gradient font-bold">Production-Ready</span>
-                  </HeroRevealLine>
-                  <HeroRevealLine lineKey={`${activeCourse}-h3`} delay={0.24}>
-                    Cloud DevOps
-                  </HeroRevealLine>
-                  <HeroRevealLine lineKey={`${activeCourse}-h4`} delay={0.36}>
-                    Engineer.
-                  </HeroRevealLine>
-                </HeroRevealHeading>
-              ) : (
-                <HeroRevealHeading
-                  revealKey="xdsaai-heading"
-                  className="text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-wider text-text-dark leading-[1.08] font-display"
-                >
-                  <HeroRevealLine lineKey={`${activeCourse}-h1`} delay={0}>
-                    Become an
-                  </HeroRevealLine>
-                  <HeroRevealLine lineKey={`${activeCourse}-h2`} delay={0.12}>
-                    <span className="text-gradient font-bold">Industry-Ready</span>
-                  </HeroRevealLine>
-                  <HeroRevealLine lineKey={`${activeCourse}-h3`} delay={0.24}>
-                    Data Scientist &amp;
-                  </HeroRevealLine>
-                  <HeroRevealLine lineKey={`${activeCourse}-h4`} delay={0.36}>
-                    AI Expert.
-                  </HeroRevealLine>
-                </HeroRevealHeading>
-              )}
+            {/* Content wrapper — scales to fill card height without changing container size */}
+            <div className="flex-1 flex flex-col justify-between gap-3 lg:gap-4 min-h-0">
+              {/* Headings & description — left-to-right mask reveal */}
+              <div>
+                {activeCourse === 'cdec' ? (
+                  <HeroRevealHeading
+                    key="cdec"
+                    revealKey="cdec-heading"
+                    className="text-3xl sm:text-4xl lg:text-[40px] xl:text-[44px] font-bold tracking-tight text-text-dark leading-[1.1]"
+                  >
+                    <HeroRevealLine key={`${activeCourse}-h1`} lineKey={`${activeCourse}-h1`} delay={0}>
+                      Become a <span className="text-gradient font-bold">Production-Ready</span>
+                    </HeroRevealLine>
+                    <HeroRevealLine key={`${activeCourse}-h2`} lineKey={`${activeCourse}-h2`} delay={0.12}>
+                      Cloud DevOps Engineer.
+                    </HeroRevealLine>
+                  </HeroRevealHeading>
+                ) : (
+                  <HeroRevealHeading
+                    key="xdsaai"
+                    revealKey="xdsaai-heading"
+                    className="text-3xl sm:text-4xl lg:text-[40px] xl:text-[44px] font-bold text-text-dark leading-[1.1]"
+                  >
+                    <HeroRevealLine key={`${activeCourse}-h1`} lineKey={`${activeCourse}-h1`} delay={0}>
+                      Become an <span className="text-gradient font-bold">Industry-Ready</span>
+                    </HeroRevealLine>
+                    <HeroRevealLine key={`${activeCourse}-h2`} lineKey={`${activeCourse}-h2`} delay={0.12}>
+                      Data Scientist &amp; AI Expert.
+                    </HeroRevealLine>
+                  </HeroRevealHeading>
+                )}
+              </div>
 
-              <HeroRevealDescription
-                revealKey={activeCourse === 'cdec' ? 'cdec-desc' : 'xdsaai-desc'}
-                delay={0.52}
-                className="max-w-2xl text-base sm:text-lg text-text-medium leading-relaxed font-normal"
-              >
-                {activeCourse === 'cdec'
-                  ? 'Gain hands-on expertise in AWS, Azure, Docker, Kubernetes, Terraform, Jenkins, and Git. Learn real pipelines, automated testing, and secure infrastructure deployment under professional guidance with 100% placement support.'
-                  : 'Master Python, SQL, statistics, machine learning, deep learning, and AI-driven analytics. Gain high-demand expertise in Tableau, Power BI, Hadoop, Spark, R-Programming, and cloud platforms like AWS and Google Cloud through hands-on projects.'}
-              </HeroRevealDescription>
-            </div>
-
-            {/* Trust and Key Value Bullets */}
-            <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2 border-t border-slate-200/60">
-              <div className="flex items-center gap-3">
-                <div className="h-6 w-6 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0">
-                  <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
+              {/* Premium Academic Collaboration Badge */}
+              <div className="flex flex-row items-center gap-4 sm:gap-5 bg-transparent max-w-fit transition-all duration-300">
+                <div className="relative h-[72px] w-[72px] sm:h-20 sm:w-20 flex items-center justify-center bg-white rounded-2xl border border-slate-100 shadow-sm shrink-0 p-1.5">
+                  <Image
+                    src={iitLogo}
+                    alt="IIT (BHU) Varanasi"
+                    className="max-h-full max-w-full object-contain"
+                    priority
+                  />
                 </div>
-                <span className="text-xs font-medium text-text-dark">Live Interactive Mentorship</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <div className="h-6 w-6 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0">
-                  <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
-                <span className="text-xs font-medium text-text-dark">20+ Production Capstone Projects</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <div className="h-6 w-6 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0">
-                  <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
-                <span className="text-xs font-medium text-text-dark">Assured Placement Support</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <div className="h-6 w-6 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0">
-                  <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
-                <span className="text-xs font-medium text-text-dark">Global Professional Certification</span>
-              </div>
-            </div>
-
-            {/* Dynamic Next Batch Starting Date & Time Card */}
-            <div className={`w-full rounded-2xl border bg-gradient-to-r p-4 flex items-center gap-4 relative overflow-hidden group shadow-sm hover:shadow-md transition-all duration-300 ${activeCourse === 'cdec'
-              ? 'border-coral/15 from-coral/5 to-pink-500/5'
-              : 'border-purple/15 from-purple/5 to-indigo-500/5'
-              }`}>
-              {/* Pulsing decoration glow */}
-              <div className={`absolute top-0 right-0 h-24 w-24 rounded-full blur-xl pointer-events-none ${activeCourse === 'cdec' ? 'bg-coral/5' : 'bg-purple/5'
-                }`} />
-
-              <div className={`h-12 w-12 rounded-xl flex items-center justify-center shrink-0 border shadow-sm group-hover:scale-105 transition-transform duration-300 ${activeCourse === 'cdec'
-                ? 'bg-coral/10 text-coral border-coral/15'
-                : 'bg-purple/10 text-purple border-purple/15'
-                }`}>
-                <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
-              </div>
-              <div className="min-w-0 flex-1">
-                <span className={`block text-[9.5px] font-bold uppercase tracking-widest leading-none mb-1 ${activeCourse === 'cdec' ? 'text-coral' : 'text-purple'
+                <div className="flex flex-col justify-center min-w-0">
+                  <span className={`text-[9px] sm:text-[10px] font-black uppercase tracking-[0.15em] leading-none mb-1.5 ${
+                    activeCourse === 'cdec' ? 'text-coral font-bold' : 'text-purple font-bold'
                   }`}>
-                  Live Interactive Cohort Schedule
-                </span>
-                <span className="block text-sm sm:text-base font-extrabold text-text-dark tracking-tight leading-tight">
-                  Next Batch Starts: <span className={activeCourse === 'cdec' ? 'text-gradient-coral font-bold' : 'text-gradient-purple font-bold'}>
-                    {activeCourse === 'cdec' ? (cdecBatch || 'May 25, 2026') : (XDSAAIBatch || 'May 26, 2026')}
+                    Academic Partnership
                   </span>
-                </span>
+                  <span className="text-sm sm:text-base lg:text-[17px] font-black text-text-dark tracking-tight leading-snug">
+                    In Collaboration with <span className={activeCourse === 'cdec' ? 'text-gradient-coral font-black' : 'text-gradient-purple font-black'}>IIT (BHU) Varanasi</span>
+                  </span>
+                </div>
               </div>
 
-              {/* Scarcity / Seats Remaining indicator */}
-              <div className="hidden sm:flex flex-col items-end text-right justify-center gap-0.5 pl-4 shrink-0 border-l border-slate-200/80">
-                <span className="text-[9.5px] font-extrabold uppercase text-text-muted tracking-wider leading-none">Seats Left</span>
-                <span className={`text-base font-bold animate-pulse ${activeCourse === 'cdec' ? 'text-coral' : 'text-purple'
+              {/* Trust and Key Value Bullets */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 py-2.5 sm:py-3 border-t border-b border-slate-200/60">
+                <div className="flex items-center gap-2.5">
+                  <div className="h-6 w-6 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0">
+                    <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <span className="text-xs sm:text-sm font-medium text-text-dark">Live Interactive Mentorship</span>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <div className="h-6 w-6 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0">
+                    <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <span className="text-xs sm:text-sm font-medium text-text-dark">20+ Production Capstone Projects</span>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <div className="h-6 w-6 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0">
+                    <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <span className="text-xs sm:text-sm font-medium text-text-dark">Assured Placement Support</span>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <div className="h-6 w-6 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0">
+                    <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <span className="text-xs sm:text-sm font-medium text-text-dark">Global Professional Certification</span>
+                </div>
+              </div>
+
+              {/* Dynamic Next Batch Starting Date & Time Card */}
+              <div className={`w-full rounded-2xl border bg-gradient-to-r p-3 sm:p-3.5 flex items-center gap-3 sm:gap-4 relative overflow-hidden group shadow-sm transition-all duration-300 ${activeCourse === 'cdec'
+                ? 'border-coral/15 from-coral/5 to-pink-500/5'
+                : 'border-purple/15 from-purple/5 to-indigo-500/5'
+                }`}>
+                {/* Pulsing decoration glow */}
+                <div className={`absolute top-0 right-0 h-24 w-24 rounded-full blur-xl pointer-events-none ${activeCourse === 'cdec' ? 'bg-coral/5' : 'bg-purple/5'
+                  }`} />
+
+                <div className={`h-11 w-11 rounded-xl flex items-center justify-center shrink-0 border shadow-sm ${activeCourse === 'cdec'
+                  ? 'bg-coral/10 text-coral border-coral/15'
+                  : 'bg-purple/10 text-purple border-purple/15'
                   }`}>
-                  {activeCourse === 'cdec' ? (cdecSeats || '04 / 20') : (XDSAAISeats || '06 / 20')}
-                </span>
+                  <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <div className="min-w-0 flex-1">
+                  <span className={`block text-[9px] font-bold uppercase tracking-widest leading-none mb-1 ${activeCourse === 'cdec' ? 'text-coral' : 'text-purple'
+                    }`}>
+                    Live Interactive Cohort Schedule
+                  </span>
+                  <span className="block text-xs sm:text-sm font-extrabold text-text-dark tracking-tight leading-tight">
+                    Next Batch Starts: <span className={activeCourse === 'cdec' ? 'text-gradient-coral font-bold' : 'text-gradient-purple font-bold'}>
+                      {activeCourse === 'cdec' ? (cdecBatch || 'May 25, 2026') : (XDSAAIBatch || 'May 26, 2026')}
+                    </span>
+                  </span>
+                </div>
+
+                {/* Scarcity / Seats Remaining indicator */}
+                <div className="hidden sm:flex flex-col items-end text-right justify-center gap-0.5 pl-4 shrink-0 border-l border-slate-200/80">
+                  <span className="text-[9px] font-extrabold uppercase text-text-muted tracking-wider leading-none">Seats Left</span>
+                  <span className={`text-sm font-bold animate-pulse ${activeCourse === 'cdec' ? 'text-coral' : 'text-purple'
+                    }`}>
+                    {activeCourse === 'cdec' ? (cdecSeats || '04 / 20') : (XDSAAISeats || '06 / 20')}
+                  </span>
+                </div>
               </div>
-            </div>
 
-            {/* High-Converting CTA Widget */}
-            <div className="w-full flex flex-col sm:flex-row flex-wrap gap-4 pt-2">
+              {/* High-Converting CTA Widget */}
+              <div className="w-full flex flex-col sm:flex-row gap-2.5 sm:gap-3">
+                <button
+                  onClick={() => openModal(activeCourse, 'consultation')}
+                  className={`flex-1 flex items-center justify-center gap-2 rounded-2xl bg-gradient-brand text-white font-bold text-xs sm:text-[13px] px-4 py-3 sm:py-3.5 shadow-lg transition-all cursor-pointer pointer-fine:hover:scale-[1.02] active:scale-[0.98] touch-manipulation ${activeCourse === 'cdec' ? 'shadow-coral/25 shadow-glow-coral' : 'shadow-purple/25 shadow-glow-purple'
+                    }`}
+                >
+                  <svg className="h-4.5 w-4.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                  </svg>
+                  <span className="truncate">Get Free Career Consultation</span>
+                  <svg className="h-4 w-4 shrink-0 hidden sm:block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
 
-              {/* Primary Pulsing CTA */}
-              <button
-                onClick={() => openModal(activeCourse, 'consultation')}
-                className={`flex-1 sm:flex-none flex items-center justify-center gap-2 rounded-2xl bg-gradient-brand text-white font-bold text-sm px-8 py-4.5 shadow-xl transition-all cursor-pointer hover:scale-[1.02] active:scale-[0.98] ${activeCourse === 'cdec' ? 'shadow-coral/25 shadow-glow-coral' : 'shadow-purple/25 shadow-glow-purple'
-                  }`}
-              >
-                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-                </svg>
-                <span>Get Free Career Consultation</span>
-                <svg className="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
-
-              {/* Secondary CTA: Syllabus trigger */}
-              <button
-                onClick={() => openModal(activeCourse, 'syllabus')}
-                className="flex-1 sm:flex-none flex items-center justify-center gap-2 rounded-2xl border-2 border-slate-200 hover:border-slate-800 bg-white hover:bg-slate-50 text-text-dark font-semibold text-sm px-6 py-4.5 transition-all cursor-pointer active:scale-95 shadow-sm"
-              >
-                <svg className="h-4.5 w-4.5 text-text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                </svg>
-                <span>Download Curriculum</span>
-              </button>
+                <button
+                  onClick={() => openModal(activeCourse, 'syllabus')}
+                  className="flex-1 flex items-center justify-center gap-2 rounded-2xl border-2 border-slate-200 pointer-fine:hover:border-slate-800 bg-white pointer-fine:hover:bg-slate-50 text-text-dark font-semibold text-xs sm:text-[13px] px-4 py-3 sm:py-3.5 transition-all cursor-pointer active:scale-95 shadow-sm touch-manipulation"
+                >
+                  <svg className="h-4 w-4 text-text-muted shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                  </svg>
+                  <span>Download Curriculum</span>
+                </button>
+              </div>
             </div>
 
             {/* Admissions Status and Fast Response Trust */}
-            <div className="flex items-center gap-2 text-xs font-extrabold text-text-muted">
-              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-ping" />
+            <div className="flex items-center gap-2 text-[10px] font-extrabold text-text-muted mt-2.5 border-t border-slate-100 pt-2.5 shrink-0">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-ping shrink-0" />
               <span>Admissions for <strong>May cohorts</strong> close this week. Callbacks in under 30 minutes during working hours.</span>
             </div>
-
           </div>
 
-          {/* RIGHT COLUMN: Interactive Lead Form */}
-          <div className="lg:col-span-6 flex flex-col items-center lg:items-end justify-center relative w-full px-2 lg:px-0 gap-4">
-
-            {/* Quick Info Cards: Duration & Mode of Training */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 w-full max-w-[480px]">
-              {/* Duration Card */}
-              <div className={`relative overflow-hidden bg-white/70 backdrop-blur-lg border rounded-2xl p-4 flex flex-col items-center justify-center text-center shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group ${activeCourse === 'cdec' ? 'border-coral/20 hover:border-coral/40' : 'border-purple/20 hover:border-purple/40'}`}>
-                <div className={`absolute inset-0 bg-gradient-to-br opacity-0 group-hover:opacity-100 transition-opacity duration-500 ${activeCourse === 'cdec' ? 'from-coral/5 to-transparent' : 'from-purple/5 to-transparent'}`} />
-                <span className="relative block text-[10px] font-extrabold text-slate-500 mb-2.5 uppercase tracking-[0.15em]">Duration</span>
-                <div className="relative flex items-center gap-2.5">
-                  <div className={`h-7 w-7 rounded-full flex items-center justify-center shrink-0 shadow-inner ${activeCourse === 'cdec' ? 'bg-coral/10 text-coral' : 'bg-purple/10 text-purple'}`}>
-                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                  </div>
-                  <span className="text-[15px] font-black text-slate-800 whitespace-nowrap">6 Months</span>
-                </div>
-              </div>
-
-              {/* Mode of Training Card */}
-              <div className={`relative overflow-hidden bg-white/70 backdrop-blur-lg border rounded-2xl p-4 flex flex-col items-center justify-center text-center shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group ${activeCourse === 'cdec' ? 'border-coral/20 hover:border-coral/40' : 'border-purple/20 hover:border-purple/40'}`}>
-                <div className={`absolute inset-0 bg-gradient-to-br opacity-0 group-hover:opacity-100 transition-opacity duration-500 ${activeCourse === 'cdec' ? 'from-coral/5 to-transparent' : 'from-purple/5 to-transparent'}`} />
-                <span className="relative block text-[10px] font-extrabold text-slate-500 mb-2.5 uppercase tracking-[0.15em]">Training Mode</span>
-                <div className="relative flex items-center gap-2.5">
-                  <div className={`h-7 w-7 rounded-full flex items-center justify-center shrink-0 shadow-inner ${activeCourse === 'cdec' ? 'bg-coral/10 text-coral' : 'bg-purple/10 text-purple'}`}>
-                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-                    </svg>
-                  </div>
-                  <span className="text-[13px] font-black text-slate-800 leading-tight">Classroom & Online</span>
-                </div>
-              </div>
-            </div>
-
+          {/* RIGHT CARD: Interactive Lead Form */}
+          <div className="order-1 lg:order-2 lg:col-span-5 flex flex-col justify-center items-stretch w-full min-h-0">
             <HeroLeadForm activeCourse={activeCourse} />
           </div>
 
         </div>
 
         {/* Dynamic Trust Stats Dashboard Grid */}
-        <div className="mt-16 sm:mt-24 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+        <div className="mt-8 sm:mt-10 mb-2 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5">
 
           {/* Card 1 */}
           <CardStarsBackground glowColor="coral">
@@ -275,7 +241,7 @@ export default function Hero({
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-white">15 LPA</h3>
+              <h3 className="text-xl sm:text-2xl font-bold text-white">25 LPA</h3>
             </div>
             <span className="block text-xs font-bold text-slate-300 uppercase tracking-wider">Highest Placement Package</span>
             <span className="block text-[10.5px] text-slate-400/90 mt-1">Direct corporate references & interviews</span>

@@ -8,8 +8,6 @@ Your health response shows **no environment variables** reach API routes. That i
 
 | Variable | Example |
 |----------|---------|
-| `MONGODB_URI` | `mongodb+srv://user:pass@cluster.mongodb.net/dbname` |
-| `ADMIN_PASSWORD` | strong password you will use on `/admin/login` |
 | `CRM_API_URL` | `https://your-live-crm.example.com` (not localhost) |
 | `EMAIL_USER` | Gmail or SMTP user |
 | `EMAIL_PASS` | Google App Password (16 chars) — key must be **`EMAIL_PASS`** not `EMAIL_PASSWORD` |
@@ -45,7 +43,6 @@ Open the latest build log. You should see:
 
 ```text
 [write-production-env] Variables written for server/API routes:
-ADMIN_PASSWORD
 CRM_API_URL
 EMAIL_PASS
 ...
@@ -69,9 +66,9 @@ If you see warnings that `EMAIL_*` is missing, those keys were **not** in the bu
 |--------|---------|
 | **healthy** | Everything configured and working |
 | **degraded** | Core backend works; optional pieces missing (usually email) |
-| **unhealthy** | A configured service failed (e.g. MongoDB down) |
+| **unhealthy** | A configured service failed (e.g. CRM unreachable) |
 
-If you see **degraded** with `mongodb` and `admin` **ok**, Amplify env injection is working. Add missing `EMAIL_*` variables and redeploy.
+If you see **degraded** with `crm` **ok**, Amplify env injection is working. Add missing `EMAIL_*` variables and redeploy.
 
 ## Step 5 — Test health endpoint
 
@@ -81,15 +78,11 @@ https://YOUR-DOMAIN/api/health
 
 Expect:
 
-- `environment.details` → all `true`
+- `environment.details` → CRM and email keys `true` when configured
 - `status` → `healthy` or `degraded` (not `unhealthy` only because of env)
-- `failedServices` → `[]` if MongoDB, CRM, and email probes succeed
+- `failedServices` → `[]` if CRM and email probes succeed
 
-## Step 6 — MongoDB Atlas
-
-**Network Access** → allow `0.0.0.0/0` (or AWS IP ranges). Without this, `mongodb` stays in `failedServices`.
-
-## Step 7 — CRM URL
+## Step 6 — CRM URL
 
 Must be **public HTTPS**, reachable from AWS. `http://localhost:5000` will never work on Amplify.
 
