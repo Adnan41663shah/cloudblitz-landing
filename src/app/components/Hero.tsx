@@ -46,32 +46,29 @@ export default function Hero({
 
       <div className="section-container z-[2] pt-2 sm:pt-3 lg:pt-4 pb-2 lg:pb-4">
 
-        {/* Layout Grid: Left Content Card, Right Form Card — fits first viewport on lg+ */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-stretch lg:min-h-[calc(100dvh-118px)]">
+        {/* Layout Grid: Left Content Card, Right Form Card */}
+        <div className="hero-two-col grid grid-cols-1 gap-4 md:gap-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-5">
 
           {/* LEFT COLUMN: Headings, trust bullets & premium CTAs wrapped in matching card */}
-          <div className={`order-2 lg:order-1 lg:col-span-7 flex flex-col rounded-3xl border bg-white p-4 sm:p-4 lg:p-5 shadow-2xl transition-all duration-500 overflow-hidden relative ${
-            activeCourse === 'cdec' ? 'border-coral/20 shadow-glow-coral' : 'border-purple/20 shadow-glow-purple'
-          }`}>
-            {/* Decorative gradient top bar */}
-            <div className="absolute top-0 left-0 right-0 h-1.5 w-full bg-gradient-brand" />
+          <div className={`hero-two-col__card order-2 lg:order-1 min-w-0 w-full flex h-full flex-col rounded-3xl border bg-white p-4 sm:p-5 lg:p-5 shadow-2xl transition-all duration-500 overflow-hidden relative ${activeCourse === 'cdec' ? 'border-coral/20 shadow-glow-coral' : 'border-purple/20 shadow-glow-purple'
+            }`}>
+            {/* Decorative gradient top bar — matches card top radius */}
+            <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-1.5 rounded-t-3xl bg-gradient-brand" />
 
-           
-
-            {/* Content wrapper — scales to fill card height without changing container size */}
-            <div className="flex-1 flex flex-col justify-between gap-3 lg:gap-4 min-h-0">
+            {/* Content wrapper */}
+            <div className="flex flex-1 flex-col gap-3 sm:gap-3.5 lg:gap-4 min-w-0 w-full">
               {/* Headings & description — left-to-right mask reveal */}
               <div className="hero-heading-wrap min-w-0">
                 {activeCourse === 'cdec' ? (
                   <HeroRevealHeading
                     key="cdec"
                     revealKey="cdec-heading"
-                    className="hero-heading-two-line font-bold tracking-normal text-text-dark"
+                    className="hero-heading-two-line font-semibold tracking-normal text-text-dark"
                   >
                     <HeroRevealLine key={`${activeCourse}-h1`} lineKey={`${activeCourse}-h1`} delay={0}>
                       <span className="inline-block whitespace-nowrap">
                         Become a{' '}
-                        <span className="text-gradient font-bold whitespace-nowrap">Production&#8209;Ready</span>
+                        <span className="text-gradient font-semibold whitespace-nowrap">Production&#8209;Ready</span>
                       </span>
                     </HeroRevealLine>
                     <HeroRevealLine key={`${activeCourse}-h2`} lineKey={`${activeCourse}-h2`} delay={0.12}>
@@ -82,12 +79,12 @@ export default function Hero({
                   <HeroRevealHeading
                     key="xdsaai"
                     revealKey="xdsaai-heading"
-                    className="hero-heading-two-line hero-heading-two-line--dsa font-bold tracking-normal text-text-dark"
+                    className="hero-heading-two-line hero-heading-two-line--dsa font-semibold tracking-normal text-text-dark"
                   >
                     <HeroRevealLine key={`${activeCourse}-h1`} lineKey={`${activeCourse}-h1`} delay={0}>
                       <span className="inline-block whitespace-nowrap">
                         Become an{' '}
-                        <span className="text-gradient font-bold whitespace-nowrap">Industry&#8209;Ready</span>
+                        <span className="text-gradient font-semibold whitespace-nowrap">Industry&#8209;Ready</span>
                       </span>
                     </HeroRevealLine>
                     <HeroRevealLine key={`${activeCourse}-h2`} lineKey={`${activeCourse}-h2`} delay={0.12}>
@@ -98,7 +95,7 @@ export default function Hero({
               </div>
 
               {/* Premium Academic Collaboration Badge */}
-              <div className="flex flex-row items-center gap-4 sm:gap-5 bg-transparent max-w-fit transition-all duration-300">
+              <div className="flex flex-row items-center gap-4 sm:gap-5 bg-transparent w-full min-w-0 transition-all duration-300">
                 <div className="relative h-[72px] w-[72px] sm:h-20 sm:w-20 flex items-center justify-center bg-white rounded-2xl border border-slate-100 shadow-sm shrink-0 p-1.5">
                   <Image
                     src={iitLogo}
@@ -108,9 +105,8 @@ export default function Hero({
                   />
                 </div>
                 <div className="flex flex-col justify-center min-w-0">
-                  <span className={`text-[9px] sm:text-[10px] font-black uppercase tracking-normal leading-none mb-1.5 ${
-                    activeCourse === 'cdec' ? 'text-coral font-bold' : 'text-purple font-bold'
-                  }`}>
+                  <span className={`text-[9px] sm:text-[10px] font-black uppercase tracking-normal leading-none mb-1.5 ${activeCourse === 'cdec' ? 'text-coral font-bold' : 'text-purple font-bold'
+                    }`}>
                     Academic Partnership
                   </span>
                   <span className="text-sm sm:text-base lg:text-[17px] tracking-normal leading-snug">
@@ -156,7 +152,7 @@ export default function Hero({
               </div>
 
               {/* Dynamic Next Batch Starting Date & Time Card */}
-              <div className={`w-full rounded-2xl border bg-gradient-to-r p-3 sm:p-3.5 flex items-center gap-3 sm:gap-4 relative overflow-hidden group shadow-sm transition-all duration-300 ${activeCourse === 'cdec'
+              <div className={`w-full min-w-0 rounded-2xl border bg-gradient-to-r p-3 sm:p-3.5 flex flex-wrap sm:flex-nowrap items-center gap-3 sm:gap-4 relative overflow-hidden group shadow-sm transition-all duration-300 ${activeCourse === 'cdec'
                 ? 'border-coral/15 from-coral/5 to-pink-500/5'
                 : 'border-purple/15 from-purple/5 to-indigo-500/5'
                 }`}>
@@ -185,7 +181,7 @@ export default function Hero({
                 </div>
 
                 {/* Scarcity / Seats Remaining indicator */}
-                <div className="hidden sm:flex flex-col items-end text-right justify-center gap-0.5 pl-4 shrink-0 border-l border-slate-200/80">
+                <div className="flex w-full sm:w-auto flex-col items-start sm:items-end text-left sm:text-right justify-center gap-0.5 sm:pl-4 shrink-0 sm:border-l border-slate-200/80 pt-2 sm:pt-0 border-t sm:border-t-0">
                   <span className="text-[9px] font-extrabold uppercase text-text-muted tracking-normal leading-none">Seats Left</span>
                   <span className={`text-sm font-bold animate-pulse ${activeCourse === 'cdec' ? 'text-coral' : 'text-purple'
                     }`}>
@@ -223,14 +219,14 @@ export default function Hero({
             </div>
 
             {/* Admissions Status and Fast Response Trust */}
-            <div className="flex items-center gap-2 text-[10px] font-extrabold text-text-muted mt-2.5 border-t border-slate-100 pt-2.5 shrink-0">
+            <div className="mt-auto flex items-center gap-2 text-[10px] font-extrabold text-text-muted border-t border-slate-100 pt-2.5 shrink-0">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-ping shrink-0" />
               <span>Admissions for <strong>May cohorts</strong> close this week. Callbacks in under 30 minutes during working hours.</span>
             </div>
           </div>
 
           {/* RIGHT CARD: Interactive Lead Form */}
-          <div className="order-1 lg:order-2 lg:col-span-5 flex flex-col justify-center items-stretch w-full min-h-0">
+          <div className="hero-two-col__card order-1 lg:order-2 min-w-0 w-full flex h-full flex-col items-stretch">
             <HeroLeadForm key={activeCourse} activeCourse={activeCourse} />
           </div>
 

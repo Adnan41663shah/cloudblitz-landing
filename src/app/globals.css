@@ -566,10 +566,25 @@ body {
   word-break: normal;
 }
 
+.hero-heading-two-line .hero-reveal-line {
+  max-width: 100%;
+}
+
 .hero-heading-two-line .hero-reveal-line__text {
   display: block;
-  width: max-content;
-  max-width: none;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Hero two-column layout — minmax(0,*) prevents overflow misalignment */
+.hero-two-col {
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+}
+
+.hero-two-col__card {
+  height: 100%;
 }
 
 .hero-reveal-line {

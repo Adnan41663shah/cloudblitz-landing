@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
 import bannerImage from '../assets/image.webp';
 
 interface HighlightCard {
@@ -67,25 +66,26 @@ const highlights: HighlightCard[] = [
 export default function Highlights() {
   return (
     <section id="highlights" className="w-full relative overflow-hidden border-y border-slate-200/50 bg-slate-50 py-16 sm:py-24 flex items-center">
-      {/* Background Image Container */}
-      <div className="absolute inset-0 z-0 select-none pointer-events-none">
-        <Image
-          src={bannerImage}
-          alt="Professional Tech Learning Environment"
-          fill
-          sizes="100vw"
-          priority
-          className="object-cover object-[center_28%] lg:object-right"
+      {/* Background photo — center-locked cover (no drift on resize); focal point tuned to subject */}
+      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none" aria-hidden>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={bannerImage.src}
+          alt=""
+          decoding="async"
+          className="absolute left-1/2 top-1/2 min-h-full min-w-full w-auto max-w-none -translate-x-1/2 -translate-y-1/2 object-cover object-[62%_30%]"
         />
-        {/* Responsive dual overlay structure */}
-        {/* 1. Desktop mode overlay: clean light gradient fade from left */}
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-50 via-slate-50/90 to-transparent hidden lg:block" />
-        {/* 2. Mobile/Tablet overlay: Solid high opacity light background to maintain text legibility */}
+      </div>
+      {/* Responsive dual overlay structure */}
+      <div className="absolute inset-0 z-[1] pointer-events-none">
+        {/* Desktop: balanced wash — avoids pushing photo visually to the right */}
+        <div className="absolute inset-0 hidden bg-gradient-to-r from-slate-50/96 from-0% via-slate-50/82 via-45% to-slate-50/82 to-100% lg:block" />
+        {/* Mobile/Tablet: high-opacity wash for legibility */}
         <div className="absolute inset-0 bg-slate-50/92 lg:hidden" />
       </div>
 
       {/* Highlights Grid Container */}
-      <div className="section-container">
+      <div className="section-container relative z-[2]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
           {/* Left Column: Heading and 2x2 Highlights Grid */}
@@ -133,9 +133,6 @@ export default function Highlights() {
             </div>
 
           </div>
-
-          {/* Right Column: Intentionally Empty (showcases image.webp professional background on desktop) */}
-          <div className="hidden lg:block lg:col-span-5 h-[350px] pointer-events-none select-none" />
 
         </div>
       </div>
